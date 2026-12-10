@@ -102,5 +102,16 @@ drop policy if exists results_write on public.results;
 create policy results_write on public.results for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
 
+-- Rechten voor de Data API. Expliciet, zodat het ook werkt als "Grant API access to new tables automatically" uit
+-- staat. RLS hierboven bepaalt daarna welke rijen iemand echt mag zien of wijzigen.
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.settings to anon, authenticated;
+grant select on public.profiles to authenticated;
+grant select, insert, update on public.brackets to authenticated;
+grant select on public.results to anon, authenticated;
+grant insert, update, delete on public.results to authenticated;
+grant all on public.settings, public.profiles, public.brackets, public.results to service_role;
+grant execute on function public.before_deadline(), public.is_admin() to anon, authenticated, service_role;
+
 -- Jezelf admin maken (na registreren in de app; vul je eigen e-mailadres in):
 -- update public.profiles set is_admin = true where id = (select id from auth.users where email = 'JOUW@EMAIL');
