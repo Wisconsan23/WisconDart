@@ -470,7 +470,7 @@ def _admin_del(m):
 # ------------------------------------------------------------------ shell
 
 def main():
-    if not DEMO and not db.user():
+    if (not DEMO and not db.user()) or (DEMO and "welkom" in st.query_params):   # ?welkom: voorbeeld in demo
         auth_page()
         st.html(ui.footer())
         return
