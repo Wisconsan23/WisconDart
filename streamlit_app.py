@@ -560,6 +560,21 @@ def main():
         st.caption(f"Ingelogd als **{prof.get('display_name')}**" + (" · demomodus (geen Supabase)" if DEMO else ""))
         if DEMO:
             st.toggle("Demo: na de deadline", key="demo_after")
+        if not DEMO:
+            with st.popover("🔑 Wachtwoord wijzigen", use_container_width=True):
+                with st.form("pw_change", clear_on_submit=True):
+                    old = st.text_input("Huidig wachtwoord", type="password", autocomplete="current-password")
+                    new = st.text_input("Nieuw wachtwoord (min. 6 tekens)", type="password", autocomplete="new-password")
+                    new2 = st.text_input("Nieuw wachtwoord nogmaals", type="password", autocomplete="new-password")
+                    if st.form_submit_button("Opslaan", type="primary", use_container_width=True):
+                        if new != new2:
+                            st.error("De twee nieuwe wachtwoorden zijn niet gelijk.")
+                        else:
+                            try:
+                                db.change_password(old, new)
+                                st.success("Je wachtwoord is gewijzigd.")
+                            except db.DBError as ex:
+                                st.error(str(ex))
         if not DEMO and st.button("Uitloggen", use_container_width=True):
             db.sign_out()
             st.session_state["forget"] = True       # ook de bewaarde inlog in deze browser wissen

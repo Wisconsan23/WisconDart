@@ -51,7 +51,8 @@ def _translate(m):
     t = {"Invalid login credentials": "Onjuist e-mailadres of wachtwoord.",
          "User already registered": "Er bestaat al een account met dit e-mailadres.",
          "Email not confirmed": "Je e-mailadres is nog niet bevestigd; klik op de link in de bevestigingsmail.",
-         "Password should be at least 6 characters.": "Je wachtwoord moet minstens 6 tekens zijn."}
+         "Password should be at least 6 characters.": "Je wachtwoord moet minstens 6 tekens zijn.",
+         "New password should be different from the old password.": "Je nieuwe wachtwoord moet anders zijn dan je oude."}
     return t.get(m, m)
 
 
@@ -86,6 +87,24 @@ def restore(refresh_token):
 def refresh_token():
     a = st.session_state.get("auth")
     return a["refresh_token"] if a else None
+
+
+def change_password(old, new):
+    """Wachtwoord wijzigen: eerst het huidige wachtwoord controleren, dan het nieuwe instellen."""
+    if len(new) < 6:
+        raise DBError("Je nieuwe wachtwoord moet minstens 6 tekens zijn.")
+    email = (user() or {}).get("email")
+    if not email:
+        raise DBError("Je bent niet ingelogd.")
+    try:
+        _store(_auth("token?grant_type=password", {"email": email, "password": old}))
+    except DBError:
+        raise DBError("Je huidige wachtwoord klopt niet.")
+    url, key = _cfg()
+    r = requests.put(f"{url}/auth/v1/user", json={"password": new},
+                     headers={"apikey": key, "Authorization": f"Bearer {_token()}"}, timeout=15)
+    if r.status_code >= 400:
+        raise DBError(_translate(_msg(r)))
 
 
 def sign_out():
