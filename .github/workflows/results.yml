@@ -1,0 +1,26 @@
+name: Uitslagen ophalen
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"     # elke 10 minuten (GitHub kan een paar minuten uitlopen)
+  workflow_dispatch: {}         # handmatig starten via Actions > Uitslagen ophalen > Run workflow
+
+concurrency:
+  group: results
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "requests>=2.32"
+      - name: Uitslagen naar Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python tools/fetch_results.py

@@ -27,6 +27,8 @@ def now():
 
 
 def deadline_passed():
+    if DEMO and st.session_state.get("demo_after"):
+        return True
     return now() >= config.DEADLINE
 
 
@@ -50,8 +52,9 @@ def countdown():
 
 @st.cache_data(ttl=45, show_spinner=False)
 def _results_cached(_bust=0):
-    return {int(r["match_no"]): int(r["winner_slot"]) for r in db.results()}, \
-        {int(r["match_no"]): (r.get("score") or "") for r in db.results()}
+    rows = db.results()
+    return ({int(r["match_no"]): int(r["winner_slot"]) for r in rows},
+            {int(r["match_no"]): (r.get("score") or "") for r in rows})
 
 
 def results():
@@ -84,7 +87,6 @@ def load_my_bracket():
 
 
 def save(**fields):
-    b = st.session_state["bk"]
     if DEMO:
         return True
     try:
@@ -238,7 +240,7 @@ def page_bracket():
             st.session_state[f"joker_{i}"] = cur
         jc[i].selectbox(f"{config.JOKER_NAME} {i + 1}", [None] + opts, key=f"joker_{i}", on_change=on_joker, args=(i,),
                         format_func=lambda s: "Kies een speler…" if s is None else P[s]["name"],
-                        disabled=locked, label_visibility="collapsed")
+                        disabled=locked, label_visibility="collapsed", placeholder="Kies een speler…")
 
     component.render(key="bracket_cmp", picks=b["picks"], jokers=b["jokers"], locked=locked,
                      rev=f"{st.session_state.get('rev', 0)}:{b['status']}", saved_t=b["saved_t"], results=res,
@@ -486,6 +488,8 @@ def main():
                     st.rerun()
         st.divider()
         st.caption(f"Ingelogd als **{prof.get('display_name')}**" + (" · demomodus (geen Supabase)" if DEMO else ""))
+        if DEMO:
+            st.toggle("Demo: na de deadline", key="demo_after")
         if not DEMO and st.button("Uitloggen", use_container_width=True):
             db.sign_out()
             for k in ("bk", "page"):
