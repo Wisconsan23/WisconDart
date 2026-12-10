@@ -1,0 +1,1478 @@
+{
+ "luke-littler": {
+  "url": "https://www.pdc.tv/players/luke-littler",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/7843dbf0-f21a-11f0-a2b2-337f630ef140.png",
+  "nickname": "The Nuke",
+  "country": null,
+  "ranking": 1,
+  "walk_on": "Green Light – Pitbull",
+  "titles": [
+   "15× Premier",
+   "5× World Series",
+   "10× ProTour"
+  ],
+  "highlights": []
+ },
+ "christian-kist": {
+  "url": "https://www.pdc.tv/players/christian-kist",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/64cd1290-f2e1-11f0-b379-5707ab5855bb.png",
+  "nickname": "The Lipstick",
+  "country": null,
+  "ranking": 81,
+  "walk_on": "Thunderstruck – AC/DC",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "maik-kuivenhoven": {
+  "url": "https://www.pdc.tv/players/maik-kuivenhoven",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/63a5a990-f2e1-11f0-b1ca-27ea65c11a7d.png",
+  "nickname": null,
+  "country": null,
+  "ranking": 61,
+  "walk_on": "\"N-R-G\" by G-Spott",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "adam-sevada": {
+  "url": "https://www.pdc.tv/players/adam-sevada",
+  "photo": null,
+  "nickname": "The Reaper",
+  "country": null,
+  "ranking": 158,
+  "walk_on": "Hells Bells – AC/DC",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "joe-cullen": {
+  "url": "https://www.pdc.tv/players/joe-cullen",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f517ffd0-f233-11f0-adbf-f569001aa27e.png",
+  "nickname": "The Rockstar",
+  "country": null,
+  "ranking": 32,
+  "walk_on": "Don't Look Back In Anger – Oasis",
+  "titles": [
+   "1× Premier",
+   "12× ProTour"
+  ],
+  "highlights": []
+ },
+ "tommy-morris": {
+  "url": "https://www.pdc.tv/players/tommy-morris",
+  "photo": null,
+  "nickname": "The Gun",
+  "country": null,
+  "ranking": 69,
+  "walk_on": "Jumping All Over The World – Scooter",
+  "titles": [
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "scott-williams": {
+  "url": "https://www.pdc.tv/players/scott-williams",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5f2cf70-f233-11f0-a1f6-49664dee8666.png",
+  "nickname": "Shaggy",
+  "country": null,
+  "ranking": 51,
+  "walk_on": "Dance Kid Dance – Shinedown",
+  "titles": [
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "jeffrey-de-zwaan": {
+  "url": "https://www.pdc.tv/players/jeffrey-de-zwaan",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/183a5810-2c62-11f1-a92a-33f1adb513f9.png",
+  "nickname": "The Black Cobra",
+  "country": null,
+  "ranking": 101,
+  "walk_on": "Armed Arrows – Waiting for the right time",
+  "titles": [
+   "2× ProTour"
+  ],
+  "highlights": []
+ },
+ "chris-dobey": {
+  "url": "https://www.pdc.tv/players/chris-dobey",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5267ec0-f233-11f0-8be2-5d81ca77fe21.png",
+  "nickname": "Hollywood",
+  "country": null,
+  "ranking": 16,
+  "walk_on": "Hey Jude – The Beatles",
+  "titles": [
+   "1× Premier",
+   "11× ProTour"
+  ],
+  "highlights": []
+ },
+ "cor-dekker": {
+  "url": "https://www.pdc.tv/players/cor-dekker",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/63a8b6d0-f2e1-11f0-a505-190ffc5459ee.png",
+  "nickname": "Sheriff",
+  "country": null,
+  "ranking": 80,
+  "walk_on": "Paradise City – Guns N' Roses",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "ian-white": {
+  "url": "https://www.pdc.tv/players/ian-white",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f58da500-f233-11f0-916f-9317f3943d29.png",
+  "nickname": "Diamond",
+  "country": null,
+  "ranking": 59,
+  "walk_on": "Play That Funky Music – Wild Cherry",
+  "titles": [
+   "13× ProTour"
+  ],
+  "highlights": []
+ },
+ "kam-weng-cheng": {
+  "url": "https://www.pdc.tv/players/kam-weng-cheng",
+  "photo": null,
+  "nickname": "C.K.W",
+  "country": null,
+  "ranking": null,
+  "walk_on": "Game On – Yan Ting",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "kevin-doets": {
+  "url": "https://www.pdc.tv/players/kevin-doets",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f50ae070-f233-11f0-8be2-5d81ca77fe21.png",
+  "nickname": "Hawk Eye",
+  "country": null,
+  "ranking": 17,
+  "walk_on": "You Give Love A Bad Name – Bon Jovi",
+  "titles": [
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "dawid-herberg": {
+  "url": "https://www.pdc.tv/players/dawid-herberg",
+  "photo": null,
+  "nickname": "Big Win",
+  "country": null,
+  "ranking": null,
+  "walk_on": "The Black Eyedpeas-pump it",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "connor-scutt": {
+  "url": "https://www.pdc.tv/players/connor-scutt",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f58567a0-f233-11f0-adbf-f569001aa27e.png",
+  "nickname": "The Sniper",
+  "country": null,
+  "ranking": 55,
+  "walk_on": "Welcome To The Jungle – Guns n Roses",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "carl-wilson": {
+  "url": "https://www.pdc.tv/players/carl-wilson",
+  "photo": null,
+  "nickname": "Gok",
+  "country": null,
+  "ranking": null,
+  "walk_on": "Angels Above Me – Stick Figure",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "james-wade": {
+  "url": "https://www.pdc.tv/players/james-wade",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5e0ce10-f233-11f0-8be2-5d81ca77fe21.png",
+  "nickname": "The Machine",
+  "country": null,
+  "ranking": 8,
+  "walk_on": "I'm Still Standing – Elton John",
+  "titles": [
+   "10× Premier",
+   "1× World Series",
+   "28× ProTour"
+  ],
+  "highlights": []
+ },
+ "beau-greaves": {
+  "url": "https://www.pdc.tv/players/beau-greaves-36640",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/63a3fbe0-f2e1-11f0-b0b9-318ff8bc1aee.png",
+  "nickname": "Beau & Arrow",
+  "country": null,
+  "ranking": 73,
+  "walk_on": "Bitter Sweet Symphony – The Verve",
+  "titles": [
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "gabriel-clemens": {
+  "url": "https://www.pdc.tv/players/gabriel-clemens",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f4b398b0-f233-11f0-adbf-f569001aa27e.png",
+  "nickname": "German Giant",
+  "country": null,
+  "ranking": 43,
+  "walk_on": "Wonderwall – Oasis",
+  "titles": [
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "mal-cuming": {
+  "url": "https://www.pdc.tv/players/mal-cuming",
+  "photo": null,
+  "nickname": "The Bull",
+  "country": null,
+  "ranking": null,
+  "walk_on": "Working class man, Jimmy Barnes",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "cameron-menzies": {
+  "url": "https://www.pdc.tv/players/cameron-menzies",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f659cea0-f233-11f0-9f86-5be6727c0d18.png",
+  "nickname": "Cammy",
+  "country": null,
+  "ranking": 25,
+  "walk_on": "The Glen – Levi Heron Edit",
+  "titles": [
+   "4× ProTour"
+  ],
+  "highlights": []
+ },
+ "jack-drayton": {
+  "url": "https://www.pdc.tv/players/jack-drayton",
+  "photo": null,
+  "nickname": null,
+  "country": null,
+  "ranking": null,
+  "walk_on": "Sex On Fire – Kings of Leon",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "jeffrey-de-graaf": {
+  "url": "https://www.pdc.tv/players/jeffrey-de-graaf",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f553a940-f233-11f0-ac11-834d30e1892a.png",
+  "nickname": null,
+  "country": null,
+  "ranking": 40,
+  "walk_on": "Hooked on a Feeling – Blue Swede",
+  "titles": [
+   "2× ProTour"
+  ],
+  "highlights": []
+ },
+ "david-fidler": {
+  "url": "https://www.pdc.tv/players/david-fidler",
+  "photo": null,
+  "nickname": "Watermelon",
+  "country": null,
+  "ranking": null,
+  "walk_on": "My Chemical Romance – Na Na Na",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "nathan-aspinall": {
+  "url": "https://www.pdc.tv/players/nathan-aspinall",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f6372b70-f233-11f0-9303-5182eef97cd9.png",
+  "nickname": "The Asp",
+  "country": null,
+  "ranking": 9,
+  "walk_on": "Mr Brightside – The Killers",
+  "titles": [
+   "2× Premier",
+   "1× World Series",
+   "9× ProTour"
+  ],
+  "highlights": []
+ },
+ "jimmy-van-schie": {
+  "url": "https://www.pdc.tv/players/jimmy-van-schie-2713",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/644481a0-f2e1-11f0-9690-1f9ade26b30d.png",
+  "nickname": "The Dutch Sequoia",
+  "country": null,
+  "ranking": 89,
+  "walk_on": "Thank You (Not So Bad) – Dimitri Vegas & Like Mike",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "callan-rydz": {
+  "url": "https://www.pdc.tv/players/callan-rydz",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f6424f00-f233-11f0-a501-53f8694d36c4.png",
+  "nickname": "The Riot",
+  "country": null,
+  "ranking": 42,
+  "walk_on": "Hypersonic Missiles – Sam Fender",
+  "titles": [
+   "3× ProTour"
+  ],
+  "highlights": []
+ },
+ "kaya-baysal": {
+  "url": "https://www.pdc.tv/players/kaya-baysal",
+  "photo": null,
+  "nickname": "Long Pockets",
+  "country": null,
+  "ranking": null,
+  "walk_on": "Love Really Hurts Without You – Billy Ocean",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "rob-cross": {
+  "url": "https://www.pdc.tv/players/rob-cross",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5de3600-f233-11f0-897c-cda35cd4c727.png",
+  "nickname": "Voltage",
+  "country": null,
+  "ranking": 24,
+  "walk_on": "Movin' To The Sun – HugeL & Ultra Nate",
+  "titles": [
+   "4× Premier",
+   "5× World Series",
+   "13× ProTour"
+  ],
+  "highlights": []
+ },
+ "derek-coulson": {
+  "url": "https://www.pdc.tv/players/derek-coulson",
+  "photo": null,
+  "nickname": "DC",
+  "country": null,
+  "ranking": 116,
+  "walk_on": "Everybody Needs Somebody To Love – The Blues Brothers",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "ricardo-pietreczko": {
+  "url": "https://www.pdc.tv/players/ricardo-pietreczko",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f3b2ca80-f233-11f0-adbf-f569001aa27e.png",
+  "nickname": "Pikachu",
+  "country": null,
+  "ranking": 34,
+  "walk_on": "Pokemon Theme",
+  "titles": [
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "daniel-klose": {
+  "url": "https://www.pdc.tv/players/daniel-klose",
+  "photo": null,
+  "nickname": "Dan the man",
+  "country": null,
+  "ranking": 135,
+  "walk_on": "Live Forever – Oasis",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "luke-humphries": {
+  "url": "https://www.pdc.tv/players/luke-humphries",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f62be0d0-f233-11f0-b703-63c53945660f.png",
+  "nickname": "Cool Hand",
+  "country": null,
+  "ranking": 4,
+  "walk_on": "I Predict A Riot – Kaiser Chiefs",
+  "titles": [
+   "11× Premier",
+   "3× World Series",
+   "17× ProTour"
+  ],
+  "highlights": []
+ },
+ "owen-bates": {
+  "url": "https://www.pdc.tv/players/owen-bates",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/63478400-f2e1-11f0-9690-1f9ade26b30d.png",
+  "nickname": null,
+  "country": null,
+  "ranking": 96,
+  "walk_on": "Cocoon – Catfish & The Bottlemen (Radio Edit)",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "bradley-brooks": {
+  "url": "https://www.pdc.tv/players/bradley-brooks",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/168e07a0-2c62-11f1-b0da-37dc355bde8e.png",
+  "nickname": "Bam Bam",
+  "country": null,
+  "ranking": 52,
+  "walk_on": "Life Is A Highway – Rascal Flatts",
+  "titles": [
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "paul-krohne": {
+  "url": "https://www.pdc.tv/players/paul-krohne",
+  "photo": null,
+  "nickname": null,
+  "country": null,
+  "ranking": 145,
+  "walk_on": "„Let Me Entertain You“ by Robbie Williams.",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "william-o-connor": {
+  "url": "https://www.pdc.tv/players/william-o-connor",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5eb0740-f233-11f0-ad9a-4f9b38b63926.png",
+  "nickname": "The Magpie",
+  "country": null,
+  "ranking": 29,
+  "walk_on": "Zombie – The Cranberries",
+  "titles": [
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "lihao-wen": {
+  "url": "https://www.pdc.tv/players/lihao-wen",
+  "photo": null,
+  "nickname": "SWORDMAN",
+  "country": null,
+  "ranking": null,
+  "walk_on": "A man should strengthen himself",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "ritchie-edhouse": {
+  "url": "https://www.pdc.tv/players/ritchie-edhouse",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5c41e50-f233-11f0-9271-c5de74c014fe.png",
+  "nickname": "Madhouse",
+  "country": null,
+  "ranking": 58,
+  "walk_on": "Our House – Madness",
+  "titles": [
+   "1× Premier"
+  ],
+  "highlights": []
+ },
+ "darius-labanauskas": {},
+ "josh-rock": {
+  "url": "https://www.pdc.tv/players/josh-rock",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5db4fd0-f233-11f0-a60f-19bb93e6fb80.png",
+  "nickname": "Rocky",
+  "country": null,
+  "ranking": 13,
+  "walk_on": "DJ Krissy – Welcome to the Party",
+  "titles": [
+   "1× Premier",
+   "6× ProTour"
+  ],
+  "highlights": []
+ },
+ "adam-gawlas": {},
+ "james-hurrell": {
+  "url": "https://www.pdc.tv/players/james-hurrell",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/3b90f990-2c62-11f1-8069-ed1f94464a0f.png",
+  "nickname": "Hillbilly",
+  "country": null,
+  "ranking": 45,
+  "walk_on": "Hillbilly Rock – The Woolpackers",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "charlie-manby": {
+  "url": "https://www.pdc.tv/players/charlie-manby-38279",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/637ee7b0-f2e1-11f0-9f4c-c146c3fd8f26.png",
+  "nickname": "Champagne",
+  "country": null,
+  "ranking": 78,
+  "walk_on": "Champagne Supernova – Oasis",
+  "titles": [
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "jermaine-wattimena": {
+  "url": "https://www.pdc.tv/players/jermaine-wattimena",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f63ef3a0-f233-11f0-8a3d-fdaf0a5c6112.png",
+  "nickname": "The Machine Gun",
+  "country": null,
+  "ranking": 20,
+  "walk_on": "Bella Ciao – Hardwell",
+  "titles": [
+   "3× ProTour"
+  ],
+  "highlights": []
+ },
+ "jesus-salate": {
+  "url": "https://www.pdc.tv/players/jesus-salate",
+  "photo": null,
+  "nickname": "Salate",
+  "country": null,
+  "ranking": 228,
+  "walk_on": "Life is Life – Opus",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "ricky-evans": {
+  "url": "https://www.pdc.tv/players/ricky-evans",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/1663ea60-2c62-11f1-8996-1f54684de03c.png",
+  "nickname": "Rapid",
+  "country": null,
+  "ranking": 46,
+  "walk_on": "Like A Prayer – Madonna",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "darryl-pilgrim": {
+  "url": "https://www.pdc.tv/players/darryl-pilgrim",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/ea1376b0-2c61-11f1-8996-1f54684de03c.png",
+  "nickname": "Mr P",
+  "country": null,
+  "ranking": 79,
+  "walk_on": "Glad All Over – Dave Clark Five",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "jonny-clayton": {
+  "url": "https://www.pdc.tv/players/jonny-clayton",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f6647d00-f233-11f0-bdca-133e2e51708a.png",
+  "nickname": "The Ferret",
+  "country": null,
+  "ranking": 5,
+  "walk_on": "Johnny B Goode – Chuck Berry",
+  "titles": [
+   "6× Premier",
+   "2× World Series",
+   "11× ProTour"
+  ],
+  "highlights": []
+ },
+ "joe-hunt": {
+  "url": "https://www.pdc.tv/players/joe-hunt",
+  "photo": null,
+  "nickname": "Joe Boy",
+  "country": null,
+  "ranking": 84,
+  "walk_on": "It’s My Life – Bon Jovi",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "cristo-reyes": {
+  "url": "https://www.pdc.tv/players/cristo-reyes",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/1690c6c0-2c62-11f1-8996-1f54684de03c.png",
+  "nickname": "The Spartan",
+  "country": null,
+  "ranking": 62,
+  "walk_on": "Hall of Fame – The Script",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "archie-self": {
+  "url": "https://www.pdc.tv/players/archie-self",
+  "photo": null,
+  "nickname": "The Archer",
+  "country": null,
+  "ranking": 151,
+  "walk_on": "Have You Ever Seen The Rain? – Creedence Clearwater Revival",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "andrew-gilding": {
+  "url": "https://www.pdc.tv/players/andrew-gilding",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f547e970-f233-11f0-8be2-5d81ca77fe21.png",
+  "nickname": "Goldfinger",
+  "country": null,
+  "ranking": 28,
+  "walk_on": "Gold – Spandau Ballet",
+  "titles": [
+   "1× Premier",
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "lok-yin-lee": {},
+ "kim-huybrechts": {
+  "url": "https://www.pdc.tv/players/kim-huybrechts",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f56b01d0-f233-11f0-a60f-19bb93e6fb80.png",
+  "nickname": "The Hurricane",
+  "country": null,
+  "ranking": 44,
+  "walk_on": "Rock You Like A Hurricane – The Scorpions",
+  "titles": [
+   "5× ProTour"
+  ],
+  "highlights": []
+ },
+ "haruki-muramatsu": {
+  "url": "https://www.pdc.tv/players/haruki-muramatsu",
+  "photo": null,
+  "nickname": "Rising Sun",
+  "country": null,
+  "ranking": null,
+  "walk_on": null,
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "martin-schindler": {
+  "url": "https://www.pdc.tv/players/martin-schindler",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f57d9f70-f233-11f0-9987-f7a824897129.png",
+  "nickname": "The Wall",
+  "country": null,
+  "ranking": 12,
+  "walk_on": "In the End – Linkin Park",
+  "titles": [
+   "1× Premier",
+   "4× ProTour"
+  ],
+  "highlights": []
+ },
+ "mario-vandenbogaerde": {
+  "url": "https://www.pdc.tv/players/mario-vandenbogaerde",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f4610be0-f233-11f0-adbf-f569001aa27e.png",
+  "nickname": "Super Mario",
+  "country": null,
+  "ranking": 71,
+  "walk_on": "The One & Only – Chesney Hawkes",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "karel-sedlacek": {
+  "url": "https://www.pdc.tv/players/karel-sedlacek",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5bc0800-f233-11f0-8be2-5d81ca77fe21.png",
+  "nickname": "Evil Charlie",
+  "country": null,
+  "ranking": 38,
+  "walk_on": "The Final Countdown – Europe",
+  "titles": [
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "david-munyua": {
+  "url": "https://www.pdc.tv/players/david-munyua",
+  "photo": null,
+  "nickname": "WHY NOT",
+  "country": null,
+  "ranking": null,
+  "walk_on": "Mwaki by Zerb",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "krzysztof-ratajski": {
+  "url": "https://www.pdc.tv/players/krzysztof-ratajski",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f6327080-f233-11f0-8d93-954f41e7832e.png",
+  "nickname": "The Polish Eagle",
+  "country": null,
+  "ranking": 21,
+  "walk_on": "Whatever You Want – Status Quo",
+  "titles": [
+   "12× ProTour"
+  ],
+  "highlights": []
+ },
+ "jim-long": {
+  "url": "https://www.pdc.tv/players/jim-long",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/642dc550-f2e1-11f0-a4ad-d970e7af25d1.png",
+  "nickname": "Gentleman",
+  "country": null,
+  "ranking": 86,
+  "walk_on": "Shout – The Isley Brothers",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "sebastian-bialecki": {},
+ "christian-perez": {
+  "url": "https://www.pdc.tv/players/christian-perez",
+  "photo": null,
+  "nickname": "Ian",
+  "country": null,
+  "ranking": null,
+  "walk_on": "Beautiful Ones – Suede",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "gian-van-veen": {
+  "url": "https://www.pdc.tv/players/gian-van-veen",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5b2b930-f233-11f0-9c7f-3f5eeb7c3f65.png",
+  "nickname": "The Giant",
+  "country": null,
+  "ranking": 2,
+  "walk_on": "Astronomia – Tony Igy & Vicetone",
+  "titles": [
+   "1× Premier",
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "fred-krueger": {
+  "url": "https://www.pdc.tv/players/fred-krueger",
+  "photo": null,
+  "nickname": "fk all day/ the nightmare!",
+  "country": null,
+  "ranking": null,
+  "walk_on": "Supersonic – Oasis",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "peter-wright": {
+  "url": "https://www.pdc.tv/players/peter-wright",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/1e2e1630-2c62-11f1-8069-ed1f94464a0f.png",
+  "nickname": "Snakebite",
+  "country": null,
+  "ranking": 36,
+  "walk_on": "Don't Stop The Party – Pitbull",
+  "titles": [
+   "10× Premier",
+   "4× World Series",
+   "34× ProTour"
+  ],
+  "highlights": []
+ },
+ "henry-coates": {
+  "url": "https://www.pdc.tv/players/henry-coates",
+  "photo": null,
+  "nickname": "Triple H",
+  "country": null,
+  "ranking": 85,
+  "walk_on": "Centuries – Fall Out Boy",
+  "titles": [
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "daryl-gurney": {
+  "url": "https://www.pdc.tv/players/daryl-gurney",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5dadaa0-f233-11f0-ac53-417814447ebc.png",
+  "nickname": "Superchin",
+  "country": null,
+  "ranking": 31,
+  "walk_on": "Sweet Caroline – Neil Diamond",
+  "titles": [
+   "3× Premier",
+   "3× ProTour"
+  ],
+  "highlights": []
+ },
+ "andras-borbely": {
+  "url": "https://www.pdc.tv/players/andras-borbely",
+  "photo": null,
+  "nickname": null,
+  "country": null,
+  "ranking": 188,
+  "walk_on": "Empire Of The Sun – Alive",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "mensur-suljovic": {
+  "url": "https://www.pdc.tv/players/mensur-suljovic",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f538ce40-f233-11f0-adbf-f569001aa27e.png",
+  "nickname": "The Gentle",
+  "country": null,
+  "ranking": 53,
+  "walk_on": "Simply The Best – Tina Turner",
+  "titles": [
+   "1× Premier",
+   "1× World Series",
+   "5× ProTour"
+  ],
+  "highlights": []
+ },
+ "stef-kosters": {
+  "url": "https://www.pdc.tv/players/stef-kosters",
+  "photo": null,
+  "nickname": null,
+  "country": null,
+  "ranking": 230,
+  "walk_on": "Nobody Said It Was Easy – Evil Activities",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "danny-noppert": {
+  "url": "https://www.pdc.tv/players/danny-noppert",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/7847d390-f21a-11f0-9fa0-0dd7c602545d.png",
+  "nickname": "The Freeze",
+  "country": null,
+  "ranking": 15,
+  "walk_on": "High Hopes – Panic! At The Disco",
+  "titles": [
+   "1× Premier",
+   "5× ProTour"
+  ],
+  "highlights": []
+ },
+ "brayden-hall": {
+  "url": "https://www.pdc.tv/players/brayden-hall",
+  "photo": null,
+  "nickname": "Bullshark",
+  "country": null,
+  "ranking": null,
+  "walk_on": "Loud – Tim Hicks",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "justin-hood": {
+  "url": "https://www.pdc.tv/players/justin-hood",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f4e8b270-f233-11f0-8be2-5d81ca77fe21.png",
+  "nickname": "The Pocket Rocket",
+  "country": null,
+  "ranking": 39,
+  "walk_on": "All The Small Things – Blink 182",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "daniel-larsson": {
+  "url": "https://www.pdc.tv/players/daniel-larsson",
+  "photo": null,
+  "nickname": null,
+  "country": null,
+  "ranking": null,
+  "walk_on": "Kickstart My Heart – Motley Crue",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "gary-anderson": {
+  "url": "https://www.pdc.tv/players/gary-anderson",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5b948e0-f233-11f0-8720-17283098ea9c.png",
+  "nickname": "The Flying Scotsman",
+  "country": null,
+  "ranking": 18,
+  "walk_on": "Jump Around – House of Pain",
+  "titles": [
+   "9× Premier",
+   "6× World Series",
+   "39× ProTour"
+  ],
+  "highlights": []
+ },
+ "jurjen-van-der-velde": {
+  "url": "https://www.pdc.tv/players/jurjen-van-der-velde",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/631d18a0-f2e1-11f0-ba53-61c8afdeaeca.png",
+  "nickname": null,
+  "country": null,
+  "ranking": 99,
+  "walk_on": "Kiss – Crazy Nights",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "michael-smith": {
+  "url": "https://www.pdc.tv/players/michael-smith",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f657f9e0-f233-11f0-b80f-217d371c8b79.png",
+  "nickname": "Bully Boy",
+  "country": null,
+  "ranking": 37,
+  "walk_on": "Shut Up & Dance – Walk The Moon",
+  "titles": [
+   "3× Premier",
+   "3× World Series",
+   "20× ProTour"
+  ],
+  "highlights": []
+ },
+ "brody-klinge": {
+  "url": "https://www.pdc.tv/players/brody-klinge",
+  "photo": null,
+  "nickname": null,
+  "country": null,
+  "ranking": null,
+  "walk_on": "Crazy Train – Ozzy Osbourne",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "ross-smith": {
+  "url": "https://www.pdc.tv/players/ross-smith",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f4fbec50-f233-11f0-adbf-f569001aa27e.png",
+  "nickname": "Smudger",
+  "country": null,
+  "ranking": 7,
+  "walk_on": "Go Your Own Way – Fleetwood Mac",
+  "titles": [
+   "3× Premier",
+   "10× ProTour"
+  ],
+  "highlights": []
+ },
+ "rusty-jake-rodriguez": {
+  "url": "https://www.pdc.tv/players/rusty-jake-rodriguez",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/16f9c1c0-2c62-11f1-8b41-1bc10bd101a4.png",
+  "nickname": "RJR #3",
+  "country": null,
+  "ranking": 118,
+  "walk_on": "All I Do Is Win – DJ Khaled",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "rob-owen": {
+  "url": "https://www.pdc.tv/players/rob-owen",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5be51f0-f233-11f0-916f-9317f3943d29.png",
+  "nickname": "Stack Attack",
+  "country": null,
+  "ranking": 60,
+  "walk_on": "Believer – Imagine Dragons",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "david-cameron": {
+  "url": "https://www.pdc.tv/players/david-cameron",
+  "photo": null,
+  "nickname": "Excalibur",
+  "country": null,
+  "ranking": null,
+  "walk_on": "Shoot to Thrill – AC/DC (Iron Man 2 version)",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "niels-zonneveld": {
+  "url": "https://www.pdc.tv/players/niels-zonneveld",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5607a80-f233-11f0-adbf-f569001aa27e.png",
+  "nickname": "Triple Z",
+  "country": null,
+  "ranking": 26,
+  "walk_on": "The Nights – Avicii",
+  "titles": [
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "gary-mawson": {
+  "url": "https://www.pdc.tv/players/gary-mawson",
+  "photo": null,
+  "nickname": "The Mawler",
+  "country": null,
+  "ranking": null,
+  "walk_on": "It's A Long Way To The Top – AC/DC",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "madars-razma": {
+  "url": "https://www.pdc.tv/players/madars-razma",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f4dd67d0-f233-11f0-adbf-f569001aa27e.png",
+  "nickname": "Latvian Razmatazz",
+  "country": null,
+  "ranking": 49,
+  "walk_on": "Living on a prayer – Bon Jovi",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "paolo-nebrida": {},
+ "stephen-bunting": {
+  "url": "https://www.pdc.tv/players/stephen-bunting",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/782f1b70-f21a-11f0-8e4e-4b7ed58fd19c.png",
+  "nickname": "The Bullet",
+  "country": null,
+  "ranking": 10,
+  "walk_on": "Titanium – David Guetta",
+  "titles": [
+   "1× Premier",
+   "2× World Series",
+   "7× ProTour"
+  ],
+  "highlights": []
+ },
+ "motomu-sakai": {
+  "url": "https://www.pdc.tv/players/motomu-sakai",
+  "photo": null,
+  "nickname": "The Creature",
+  "country": null,
+  "ranking": null,
+  "walk_on": "Ojamajo Carnival! – Maho",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "lukas-wenig": {
+  "url": "https://www.pdc.tv/players/lukas-wenig",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f4666310-f233-11f0-8be2-5d81ca77fe21.png",
+  "nickname": "Luu",
+  "country": null,
+  "ranking": 65,
+  "walk_on": "Tanzneid – Electric Callboy (start 1:18)",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "vicky-pruim": {
+  "url": "https://www.pdc.tv/players/vicky-pruim",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/3c3d2970-7e9a-11f0-ba41-6bcd3855d5db.png",
+  "nickname": null,
+  "country": null,
+  "ranking": null,
+  "walk_on": "Waterloo – ABBA",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "dirk-van-duijvenbode": {
+  "url": "https://www.pdc.tv/players/dirk-van-duijvenbode",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f4f9a260-f233-11f0-a60f-19bb93e6fb80.png",
+  "nickname": "Aubergenius",
+  "country": null,
+  "ranking": 23,
+  "walk_on": "Just Like You – Radical Redemption",
+  "titles": [
+   "6× ProTour"
+  ],
+  "highlights": []
+ },
+ "rudie-van-staden": {
+  "url": "https://www.pdc.tv/players/rudie-van-staden",
+  "photo": null,
+  "nickname": "Wolf",
+  "country": null,
+  "ranking": null,
+  "walk_on": "Rolling with the punches – Sunset sweatshop",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "raymond-van-barneveld": {
+  "url": "https://www.pdc.tv/players/raymond-van-barneveld",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5c92760-f233-11f0-adbf-f569001aa27e.png",
+  "nickname": "Barney",
+  "country": null,
+  "ranking": 50,
+  "walk_on": "Survivor – Eye Of The Tiger",
+  "titles": [
+   "9× Premier",
+   "18× ProTour"
+  ],
+  "highlights": []
+ },
+ "gemma-hayter": {
+  "url": "https://www.pdc.tv/players/gemma-hayter",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/351a7e80-f87b-11f0-b441-3d6059df19cc.png",
+  "nickname": null,
+  "country": null,
+  "ranking": null,
+  "walk_on": "Fat Bottomed Girls – Queen",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "gerwyn-price": {
+  "url": "https://www.pdc.tv/players/gerwyn-price",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5a3ec20-f233-11f0-a1f6-49664dee8666.png",
+  "nickname": "The Iceman",
+  "country": null,
+  "ranking": 3,
+  "walk_on": "Ice Ice Baby – MC Hammer",
+  "titles": [
+   "10× Premier",
+   "4× World Series",
+   "32× ProTour"
+  ],
+  "highlights": []
+ },
+ "raymond-smith": {
+  "url": "https://www.pdc.tv/players/raymond-smith",
+  "photo": null,
+  "nickname": "Guru",
+  "country": null,
+  "ranking": 158,
+  "walk_on": "Badman Riddim – Jump",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "alan-soutar": {
+  "url": "https://www.pdc.tv/players/alan-soutar",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f53a06c0-f233-11f0-a60f-19bb93e6fb80.png",
+  "nickname": "Soots",
+  "country": null,
+  "ranking": 56,
+  "walk_on": "Freed From Desire – Gala",
+  "titles": [
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "alexander-merkx": {
+  "url": "https://www.pdc.tv/players/alexander-merkx-33768",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/17190990-2c62-11f1-b590-8bde8bea5f9f.png",
+  "nickname": "The Great",
+  "country": null,
+  "ranking": 91,
+  "walk_on": "Happy Together – Dimitri Vegas & Like Mike, Bassjackers",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "niko-springer": {
+  "url": "https://www.pdc.tv/players/niko-springer",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f54a5a70-f233-11f0-916f-9317f3943d29.png",
+  "nickname": "Meenzer Bub",
+  "country": null,
+  "ranking": 30,
+  "walk_on": "Legendary – Welshly Arms",
+  "titles": [
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "tom-bissell": {
+  "url": "https://www.pdc.tv/players/tom-bissell",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/643d2ea0-f2e1-11f0-a505-190ffc5459ee.png",
+  "nickname": "Bizzness",
+  "country": null,
+  "ranking": 76,
+  "walk_on": "This Charming Man – The Smiths",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "brendan-dolan": {
+  "url": "https://www.pdc.tv/players/brendan-dolan",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f64905c0-f233-11f0-b2d6-31a38d16a83c.png",
+  "nickname": "The History Maker",
+  "country": null,
+  "ranking": 47,
+  "walk_on": "Shipping Up To Boston – Dropkick Murphys",
+  "titles": [
+   "10× ProTour"
+  ],
+  "highlights": []
+ },
+ "ryuta-arihara": {
+  "url": "https://www.pdc.tv/players/ryuta-arihara",
+  "photo": null,
+  "nickname": "Allty",
+  "country": null,
+  "ranking": null,
+  "walk_on": "Idol – Yoasobi",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "ryan-searle": {
+  "url": "https://www.pdc.tv/players/ryan-searle",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f6071ac0-f233-11f0-828f-515099993409.png",
+  "nickname": "Heavy Metal",
+  "country": null,
+  "ranking": 14,
+  "walk_on": "Paranoid – Black Sabbath",
+  "titles": [
+   "8× ProTour"
+  ],
+  "highlights": []
+ },
+ "tom-sykes": {
+  "url": "https://www.pdc.tv/players/tom-sykes-32627",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/64498ab0-f2e1-11f0-89a6-cf895119ee60.png",
+  "nickname": "The Castleford Tiger",
+  "country": null,
+  "ranking": 74,
+  "walk_on": "Yeah 3x – Chris Brown",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "mickey-mansell": {
+  "url": "https://www.pdc.tv/players/mickey-mansell",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5e89640-f233-11f0-b312-7b316f0e4c4f.png",
+  "nickname": "Clonoe Cyclone",
+  "country": null,
+  "ranking": 48,
+  "walk_on": "Maniac 2000 – Mark McCabe",
+  "titles": [
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "cam-crabtree": {
+  "url": "https://www.pdc.tv/players/cam-crabtree",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5917590-f233-11f0-ac53-417814447ebc.png",
+  "nickname": "Shazam",
+  "country": null,
+  "ranking": 67,
+  "walk_on": "Acquiesce – Oasis",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "luke-woodhouse": {
+  "url": "https://www.pdc.tv/players/luke-woodhouse",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5971ae0-f233-11f0-8be2-5d81ca77fe21.png",
+  "nickname": "Woody",
+  "country": null,
+  "ranking": 19,
+  "walk_on": "C'est La Vie – Stereophonics",
+  "titles": [
+   "2× ProTour"
+  ],
+  "highlights": []
+ },
+ "ben-robb": {},
+ "richard-veenstra": {
+  "url": "https://www.pdc.tv/players/richard-veenstra",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f56646e0-f233-11f0-8f68-e98be9e2ec48.png",
+  "nickname": "Flyers",
+  "country": null,
+  "ranking": 57,
+  "walk_on": "Flyers Official Goals Song",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "man-lok-leung": {
+  "url": "https://www.pdc.tv/players/man-lok-leung",
+  "photo": null,
+  "nickname": "The Challenger",
+  "country": null,
+  "ranking": null,
+  "walk_on": "Let's Fight – Ekin Cheng Yee Kin",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "michael-van-gerwen": {
+  "url": "https://www.pdc.tv/players/michael-van-gerwen",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f62e2ac0-f233-11f0-b992-c9679735a32e.png",
+  "nickname": "Mighty Mike",
+  "country": null,
+  "ranking": 6,
+  "walk_on": "Seven Nation Army – White Stripes",
+  "titles": [
+   "51× Premier",
+   "18× World Series",
+   "91× ProTour"
+  ],
+  "highlights": []
+ },
+ "jose-marques": {
+  "url": "https://www.pdc.tv/players/jose-marques",
+  "photo": null,
+  "nickname": "The Crown",
+  "country": null,
+  "ranking": null,
+  "walk_on": "Nada Me Vai Parar – Tara Perdida",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "keane-barry": {
+  "url": "https://www.pdc.tv/players/keane-barry",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5945bc0-f233-11f0-ac11-834d30e1892a.png",
+  "nickname": "Dynamite",
+  "country": null,
+  "ranking": 54,
+  "walk_on": "T.N.T. – AC/DC",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "fallon-sherrock": {},
+ "ryan-joyce": {
+  "url": "https://www.pdc.tv/players/ryan-joyce",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f648b7a0-f233-11f0-b6df-51058ea1fe5e.png",
+  "nickname": "Relentless",
+  "country": null,
+  "ranking": 27,
+  "walk_on": "Tetris – Doctor P",
+  "titles": [
+   "2× ProTour"
+  ],
+  "highlights": []
+ },
+ "leon-weber": {
+  "url": "https://www.pdc.tv/players/leon-weber",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/64d94790-f2e1-11f0-83f7-a58a2951a996.png",
+  "nickname": null,
+  "country": null,
+  "ranking": 92,
+  "walk_on": "Bring Me To Life – Evanescence",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "mike-de-decker": {
+  "url": "https://www.pdc.tv/players/mike-de-decker",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5e14340-f233-11f0-8f68-e98be9e2ec48.png",
+  "nickname": "Real Deal",
+  "country": null,
+  "ranking": 35,
+  "walk_on": "Three Little Birds – Bob Marley",
+  "titles": [
+   "1× Premier",
+   "1× ProTour"
+  ],
+  "highlights": []
+ },
+ "nitin-kumar": {},
+ "wessel-nijman": {
+  "url": "https://www.pdc.tv/players/wessel-nijman",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f5add730-f233-11f0-be26-73a99dbbe585.png",
+  "nickname": null,
+  "country": null,
+  "ranking": 11,
+  "walk_on": "Summer of '69 – Bryan Adams",
+  "titles": [
+   "11× ProTour"
+  ],
+  "highlights": []
+ },
+ "jamai-van-den-herik": {
+  "url": "https://www.pdc.tv/players/jamai-van-den-herik",
+  "photo": null,
+  "nickname": "Jamai",
+  "country": null,
+  "ranking": 223,
+  "walk_on": "Warriors – Imagine Dragons",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "max-hopp": {
+  "url": "https://www.pdc.tv/players/max-hopp",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/632d9360-f2e1-11f0-87ab-6bf4b74de484.png",
+  "nickname": "Maximiser",
+  "country": null,
+  "ranking": 63,
+  "walk_on": "Hey Baby – DJ Ötzi",
+  "titles": [
+   "2× ProTour"
+  ],
+  "highlights": []
+ },
+ "greg-ritchie": {
+  "url": "https://www.pdc.tv/players/greg-ritchie",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/63cae4d0-f2e1-11f0-8e5b-3301a72ac16a.png",
+  "nickname": null,
+  "country": null,
+  "ranking": 100,
+  "walk_on": "Played a Live – Safri Duo",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "damon-heta": {
+  "url": "https://www.pdc.tv/players/damon-heta",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f4c3ec60-f233-11f0-8be2-5d81ca77fe21.png",
+  "nickname": "The Heat",
+  "country": null,
+  "ranking": 22,
+  "walk_on": "Dancing In The Dark – Bruce Springsteen",
+  "titles": [
+   "1× Premier",
+   "1× World Series",
+   "10× ProTour"
+  ],
+  "highlights": []
+ },
+ "anton-ostlund": {
+  "url": "https://www.pdc.tv/players/anton-ostlund",
+  "photo": null,
+  "nickname": "One-Ton",
+  "country": null,
+  "ranking": 131,
+  "walk_on": "Gimme! Gimme! Gimme! By ABBA",
+  "titles": [
+   "Nog geen PDC-titels"
+  ],
+  "highlights": []
+ },
+ "dave-chisnall": {
+  "url": "https://www.pdc.tv/players/dave-chisnall",
+  "photo": "https://images.gc.pdcservices.co.uk/fit-in/600x600/f58e8f60-f233-11f0-8f68-e98be9e2ec48.png",
+  "nickname": "Chizzy",
+  "country": null,
+  "ranking": 33,
+  "walk_on": "Dizzy – Vic Reeves & The Wonder Stuff",
+  "titles": [
+   "26× ProTour"
+  ],
+  "highlights": []
+ },
+ "lisa-ashton": {}
+}

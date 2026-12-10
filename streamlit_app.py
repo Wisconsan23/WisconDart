@@ -190,7 +190,7 @@ def player_dialog(slot):
     seed = f"Seed {p['seed']}" if p["seed"] else ("Internationale qualifier" if p["qualifier"] else "Ongeplaatst")
     left = ui.avatar(info.get("photo"), 150)
     rows = [("Walk-on", info.get("walk_on")), ("Wereldranglijst", f"#{info['ranking']}" if info.get("ranking") else None),
-            ("Bijnaam", info.get("nickname")), ("Land", info.get("country"))]
+            ("Bijnaam", info.get("nickname"))]
     titles = info.get("titles") or []
     hl = info.get("highlights") or []
     body = "".join(f"<div style='margin-bottom:8px;'><div class='ws-label'>{k}</div><div style='font-size:15px;font-weight:600;'>"
