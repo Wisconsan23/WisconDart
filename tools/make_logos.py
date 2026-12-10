@@ -27,11 +27,11 @@ def bracket(x, y, s=1.0, win=GREEN, lose=SLATE, sw=5.0, end=None):
     L = lambda d, col: (f"<path d='{d}' fill='none' stroke='{col}' stroke-width='{lw}' "
                         f"stroke-linecap='round' stroke-linejoin='round'/>")
     parts = [
-        L(f"M{P(0, Y[0])} H{x + a * s:.1f} V{y + 12 * s:.1f}", lose),
+        L(f"M{P(0, Y[1])} H{x + a * s:.1f} V{y + 12 * s:.1f}", lose),
         L(f"M{P(0, Y[2])} H{x + a * s:.1f} V{y + 62 * s:.1f} M{P(0, Y[3])} H{x + a * s:.1f} V{y + 62 * s:.1f}", lose),
         L(f"M{P(a, 62)} H{x + b * s:.1f} V{y + 37 * s:.1f}", lose),
-        # winnaarspad: speler 2 -> halve finale boven -> finale
-        L(f"M{P(0, Y[1])} H{x + a * s:.1f} V{y + 12 * s:.1f} H{x + b * s:.1f} V{y + 37 * s:.1f}", win),
+        # winnaarspad: bovenste speler, steeds een trapje omlaag naar de finale
+        L(f"M{P(0, Y[0])} H{x + a * s:.1f} V{y + 12 * s:.1f} H{x + b * s:.1f} V{y + 37 * s:.1f}", win),
     ]
     return "".join(parts), x + c * s, y + 37 * s
 
@@ -46,7 +46,7 @@ def wd_a():
             f"<text x='70' y='{ey - 9}' font-family='{FONT}' font-weight='800' font-size='38' letter-spacing='-.5'>"
             f"<tspan fill='{SILVER}'>Wiscon</tspan><tspan fill='{GREEN}'>Dart</tspan></text>"
             f"<text x='71' y='{ey + 21}' font-family='{FONT}' font-weight='700' font-size='11.5' letter-spacing='3.2' "
-            f"fill='{SILVER2}'>WK DARTS · BRACKET · BIG FISH</text>")
+            f"fill='{SILVER2}'>WK DARTS · BRACKET</text>")
     return svg(410, 112, body)
 
 
@@ -73,7 +73,7 @@ def wd_b():
             f"<text x='86' y='{ey - 10}' font-family='{FONT}' font-weight='800' font-size='38' letter-spacing='-.5'>"
             f"<tspan fill='{SILVER}'>Wiscon</tspan><tspan fill='{GREEN}'>Dart</tspan></text>"
             f"<text x='87' y='{ey + 24}' font-family='{FONT}' font-weight='700' font-size='11.5' letter-spacing='3.2' "
-            f"fill='{SILVER2}'>WK DARTS · BRACKET · BIG FISH</text>")
+            f"fill='{SILVER2}'>WK DARTS · BRACKET</text>")
     return svg(412, 112, body)
 
 
@@ -87,7 +87,7 @@ def wd_c():
             f"<text x='118' y='{ey - 9:.1f}' font-family='{FONT}' font-weight='800' font-size='36' letter-spacing='-.5'>"
             f"<tspan fill='{SILVER}'>Wiscon</tspan><tspan fill='{GREEN}'>Dart</tspan></text>"
             f"<text x='119' y='{ey + 21:.1f}' font-family='{FONT}' font-weight='700' font-size='11' letter-spacing='3' "
-            f"fill='{SILVER2}'>WK DARTS · BRACKET · BIG FISH</text>")
+            f"fill='{SILVER2}'>WK DARTS · BRACKET</text>")
     return svg(404, 112, body)
 
 
@@ -96,8 +96,7 @@ def wd_icon():
     cx = cy = 32
     br, ex, ey = bracket(9, cy - 37 * .6, .6, sw=3.6)
     body = (f"<circle cx='{cx}' cy='{cy}' r='29' fill='#0f172a' stroke='{SILVER2}' stroke-width='2.5'/>" + br +
-            f"<path d='M{ex:.1f} {ey:.1f} H48' stroke='{GREEN}' stroke-width='3.6' stroke-linecap='round'/>"
-            f"<circle cx='51' cy='{ey:.1f}' r='4.2' fill='{GREEN}' stroke='#0f172a' stroke-width='1.5'/>")
+            f"<path d='M{ex:.1f} {ey:.1f} H50' stroke='{GREEN}' stroke-width='3.6' stroke-linecap='round'/>")
     return svg(64, 64, body)
 
 
@@ -156,7 +155,7 @@ def ws_badge():
 def ws_pill():
     """2: pill — de iconen staan in een groene pill-baan (knipoog naar de WisconStart-toggle)."""
     body = (wordmark(140, 34) + gaming(143, 52) +
-            f"<rect x='20' y='66' width='240' height='36' rx='18' fill='#0f172a' stroke='{GREEN}' stroke-width='1.8'/>"
+            f"<rect x='20' y='66' width='240' height='36' rx='18' fill='#0f172a' stroke='{SLATE}' stroke-width='1.4'/>"
             + icon_row(140, 84, 46))
     return svg(280, 108, body, icons())
 
@@ -180,7 +179,22 @@ def ws_emblem():
     return svg(160, 160, body, defs)
 
 
+LIGHT = {"#e2e8f0": "#475569", "#94a3b8": "#64748b", "#475569": "#94a3b8", "#334155": "#cbd5e1", "#0f172a": "#ffffff",
+         "#0b1120": "#ffffff"}
+
+
+def light(svg_text):
+    """Versie voor een lichte achtergrond: zilver donkerder, vlakken wit (één vervang-ronde, geen kettingreacties)."""
+    import re
+    return re.sub("|".join(LIGHT), lambda m: LIGHT[m.group(0)], svg_text)
+
+
 if __name__ == "__main__":
+    ASSETS = OUT.parent
+    final = {"logo_full": wd_c(), "logo_icon": wd_icon(), "wisconsan_gaming": ws_pill()}
+    for name, txt in final.items():
+        (ASSETS / f"{name}.svg").write_text(txt, encoding="utf-8")
+        (ASSETS / f"{name}_light.svg").write_text(light(txt), encoding="utf-8")
     for name, fn in [("wd_a", wd_a), ("wd_b", wd_b), ("wd_c", wd_c), ("wd_icon", wd_icon),
                      ("ws_badge", ws_badge), ("ws_pill", ws_pill), ("ws_emblem", ws_emblem)]:
         (OUT / f"{name}.svg").write_text(fn(), encoding="utf-8")

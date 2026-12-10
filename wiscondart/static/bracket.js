@@ -126,7 +126,7 @@ function render(root, st, resetScroll) {
   board.style.setProperty("--rows", unit);
   board.innerHTML = cols.map(([r, ms]) => `<div class="wd-col">
       <div class="wd-rh">${RN[r]}<small>${pts[r]} ptn</small></div>
-      <div class="wd-ms">${ms.map((m) => match(m, r, p, pl, jokers, res, out)).join("")}</div></div>`).join("")
+      <div class="wd-ms">${ms.map((m) => match(m, r, p, pl, jokers, res, out, d.joker_name || "Joker")).join("")}</div></div>`).join("")
     + (st.view === 4 ? champion(p, pl) : "");
   sc.scrollLeft = resetScroll ? 0 : left;
   board.querySelectorAll("img").forEach((img) => { img.onerror = () => { img.onerror = null; img.src = FALLBACK; }; });
@@ -141,7 +141,7 @@ function champion(p, pl) {
   </div></div></div>`;
 }
 
-function match(m, r, p, pl, jokers, res, out) {
+function match(m, r, p, pl, jokers, res, out, jname) {
   const [a, b] = entrants(m, p);
   const w = p[m], actual = res[m];
   const row = (s, k) => {
@@ -152,7 +152,7 @@ function match(m, r, p, pl, jokers, res, out) {
     if (actual != null && w === s) cls += actual === s ? " ok" : " bad";
     if (out.has(s) && actual == null) cls += " out";
     const seed = x.seed ? `<span class="sd">${x.seed}</span>` : "";
-    const jk = jokers.has(s) ? `<span class="jk" title="Joker">★</span>` : "";
+    const jk = jokers.has(s) ? `<span class="jk" title="${esc(jname)}">★</span>` : "";
     return `<div class="${cls}" data-pick="${s}" data-m="${m}" title="${esc(x.n)} wint deze partij">
       <img class="av" src="${esc(x.img || FALLBACK)}" alt="" loading="lazy">${seed}<span class="nm">${esc(x.n)}</span>${jk}
       <button class="in" data-info="${s}" title="Spelerinfo" aria-label="Spelerinfo ${esc(x.n)}">i</button></div>`;

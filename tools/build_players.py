@@ -65,7 +65,7 @@ def main():
             "ranking": int(rank) if rank and rank.isdigit() else None,
             "walk_on": walk,
             "titles": titles,
-            "highlights": [],   # de PDC-spelerpagina toont geen seizoensresultaten; leeg laten i.p.v. gokken
+            "highlights": [],   # PDC toont geen seizoensresultaten; daarna tools/build_highlights.py draaien (Wikipedia)
         }
     (ROOT / "data" / "players.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"{len(players) - len(missing)} spelers met PDC-data; zonder PDC-pagina: {', '.join(missing) or '-'}")

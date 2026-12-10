@@ -112,21 +112,21 @@ def _svg_img(name, width, height, alt):
 
 
 def logo(size=60):
-    return _svg_img("logo_mark.svg", size, round(size * 36 / 64), config.GAME_NAME)
+    """Klein logo: alleen het rondje met de bracket (voor hero's, kaarten en het tabblad)."""
+    return _svg_img("logo_icon.svg", size, size, config.GAME_NAME)
+
+
+def logo_full(width=260):
+    """Volledig logo: bracket in de cirkel, de finalelijn draagt het woordmerk."""
+    return _svg_img("logo_full.svg", width, round(width * 112 / 404), config.GAME_NAME)
 
 
 def brand():
-    g = config.GAME_NAME
-    a, b = (g[:6], g[6:]) if g.startswith("Wiscon") else (g, "")
-    return (f"<div style='display:flex;align-items:center;gap:12px;margin:2px 0 14px;'>{logo(60)}"
-            f"<div style='line-height:1.05;min-width:0;'><div style='font-size:22px;font-weight:800;letter-spacing:-.02em;"
-            f"color:{TEXT};'>{e(a)}<span style='color:{GREEN};'>{e(b)}</span></div>"
-            f"<div style='font-size:8.6px;font-weight:700;letter-spacing:.1em;color:{MUTED};white-space:nowrap;margin-top:3px;'>"
-            f"WK DARTS · BRACKET · {e(config.JOKER_NAME_PLURAL.upper())}</div></div></div>")
+    return f"<div style='margin:0 0 14px -4px;'>{logo_full(250)}</div>"
 
 
 def hero(kicker, title, sub, right=""):
-    return (f"<div class='ws-hero'><div style='display:flex;gap:16px;align-items:center;'>{logo(76)}<div>"
+    return (f"<div class='ws-hero'><div style='display:flex;gap:16px;align-items:center;'>{logo(64)}<div>"
             f"<div class='ws-kicker'>{kicker}</div><div class='ws-title'>{title}</div>"
             f"<div class='ws-sub'>{sub}</div></div></div><div>{right}</div></div>")
 
@@ -154,5 +154,11 @@ def avatar(url=None, size=32):
 
 def footer():
     gaming = (ASSETS / "wisconsan_gaming.svg")
-    mark = _svg_img("wisconsan_gaming.svg", 132, 44, "WisconSan Gaming") if gaming.exists() else "<b>WisconSan Gaming</b>"
+    mark = _svg_img("wisconsan_gaming.svg", 150, 58, "WisconSan Gaming") if gaming.exists() else "<b>WisconSan Gaming</b>"
     return f"<div class='wd-foot'><span>part of</span>{mark}</div>"
+
+
+def welcome_hero(sub):
+    """Kop van de welkomstpagina: het volledige logo groot, met de uitleg eronder."""
+    return (f"<div class='ws-hero' style='flex-direction:column;align-items:flex-start;gap:8px;'>{logo_full(440)}"
+            f"<div class='ws-sub' style='font-size:14px;margin-left:4px;'>{sub}</div></div>")

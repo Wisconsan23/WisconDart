@@ -2,8 +2,8 @@
 from datetime import datetime, timezone
 
 GAME_NAME = "WisconDart"            # werknaam van het spel
-JOKER_NAME = "Big Fish"            # naam van de Jokers (enkelvoud)
-JOKER_NAME_PLURAL = "Big Fish"     # meervoud, zoals in de UI getoond
+JOKER_NAME = "Dark Horse"          # naam van de Jokers (enkelvoud)
+JOKER_NAME_PLURAL = "Dark Horses"  # meervoud, zoals in de UI getoond
 N_JOKERS = 2
 JOKER_BONUS = 20                   # vaste bonus per gewonnen partij van een Joker, elke ronde
 

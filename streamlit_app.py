@@ -13,7 +13,8 @@ from wiscondart import bracket as bk, config, db, ui
 from wiscondart import component
 
 ROOT = Path(__file__).resolve().parent
-st.set_page_config(page_title=config.GAME_NAME, layout="wide", page_icon="🎯")
+st.set_page_config(page_title=config.GAME_NAME, layout="wide",
+                   page_icon=str(ROOT / "wiscondart" / "assets" / "logo_icon.svg"))
 st.html(ui.css())
 NL = ZoneInfo("Europe/Amsterdam")
 DEMO = not db.configured()
@@ -100,9 +101,8 @@ def save(**fields):
 # ------------------------------------------------------------------ auth
 
 def auth_page():
-    st.markdown(ui.hero("PDC WK darts 2026/27 · Alexandra Palace", config.GAME_NAME,
-                        f"Voorspel het hele schema, van 128 spelers tot de wereldkampioen. Deadline {fmt_dl()}."),
-                unsafe_allow_html=True)
+    st.markdown(ui.welcome_hero(f"PDC WK darts 2026/27 · Alexandra Palace · voorspel het hele schema, van 128 spelers "
+                                f"tot de wereldkampioen. Deadline {fmt_dl()}."), unsafe_allow_html=True)
     c1, c2 = st.columns([1, 1.3], gap="large")
     with c1:
         t_in, t_up = st.tabs(["Inloggen", "Account maken"])
@@ -189,6 +189,11 @@ def player_dialog(slot):
     info = bk.players_info().get(p["id"]) or {}
     seed = f"Seed {p['seed']}" if p["seed"] else ("Internationale qualifier" if p["qualifier"] else "Ongeplaatst")
     left = ui.avatar(info.get("photo"), 150)
+    if not info.get("url"):   # geen PDC-profielpagina: alleen de naam tonen
+        st.html(f"<div style='display:flex;gap:22px;align-items:center;flex-wrap:wrap;'>{left}<div>"
+                f"<div style='font-size:24px;font-weight:800;'>{e(p['name'])}</div>"
+                f"<div style='margin:6px 0 0;'>{ui.pill(seed, '#14532d', ui.GREEN)}</div></div></div>")
+        return
     rows = [("Walk-on", info.get("walk_on")), ("Wereldranglijst", f"#{info['ranking']}" if info.get("ranking") else None),
             ("Bijnaam", info.get("nickname"))]
     titles = info.get("titles") or []
@@ -198,14 +203,14 @@ def player_dialog(slot):
     body += ("<div class='ws-label' style='margin-top:6px;'>Titels</div>" +
              ("<div style='font-size:13.5px;line-height:1.5;'>" + "<br>".join(e(t) for t in titles) + "</div>" if titles
               else "<div class='ws-muted'>–</div>"))
-    body += ("<div class='ws-label' style='margin-top:10px;'>Opvallend dit jaar</div>" +
+    body += ("<div class='ws-label' style='margin-top:10px;'>Opvallend in 2026</div>" +
              ("<div style='font-size:13.5px;line-height:1.5;'>" + "<br>".join(e(t) for t in hl[:3]) + "</div>" if hl
               else "<div class='ws-muted'>–</div>"))
     st.html(f"<div style='display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;'>{left}<div style='flex:1;min-width:220px;'>"
             f"<div style='font-size:24px;font-weight:800;'>{e(p['name'])}</div>"
-            f"<div style='margin:4px 0 12px;'>{ui.pill(seed, '#0c2a3f', ui.BLUE)}</div>{body}</div></div>")
+            f"<div style='margin:4px 0 12px;'>{ui.pill(seed, '#14532d', ui.GREEN)}</div>{body}</div></div>")
     if info.get("url"):
-        st.caption(f"Bron: [{info['url']}]({info['url']})")
+        st.caption(f"Bron: [PDC-spelerspagina]({info['url']}); opvallend dit jaar: Wikipedia (2026-seizoen)")
 
 
 def page_bracket():

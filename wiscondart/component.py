@@ -25,7 +25,7 @@ def render(*, key, picks, jokers, locked, rev, saved_t, results, on_picks, on_in
         key=key,
         data={"players": player_rows(), "picks": picks, "jokers": jokers, "locked": locked, "rev": rev,
               "saved_t": saved_t, "results": {str(k): v for k, v in results.items()},
-              "points": config.ROUND_POINTS},
+              "points": config.ROUND_POINTS, "joker_name": config.JOKER_NAME},
         on_picks_change=on_picks,
         on_info_change=on_info,
     )
