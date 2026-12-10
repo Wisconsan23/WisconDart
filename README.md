@@ -21,7 +21,8 @@ Streamlit-app op Streamlit Community Cloud, Supabase voor accounts en opslag.
 2. **Advanced settings → Secrets**:
    ```toml
    SUPABASE_URL = "https://xxxx.supabase.co"
-   SUPABASE_ANON_KEY = "eyJ..."
+   SUPABASE_ANON_KEY = "sb_publishable_..."
+   JOIN_CODE = "180"   # optioneel: deelnamecode bij 'Account maken'
    ```
 3. Deploy en deel de link.
 
