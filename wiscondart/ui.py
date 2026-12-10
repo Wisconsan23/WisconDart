@@ -1,4 +1,4 @@
-"""Opmaak in de stijl van WisconStart: donker navy, kaarten met dunne randen, cyaan accent, ronde avatars."""
+"""Opmaak in de stijl van WisconStart: donker navy, kaarten met dunne randen, groen/zilver accent, ronde avatars."""
 import html
 from pathlib import Path
 from urllib.parse import quote
@@ -8,7 +8,7 @@ from . import config
 e = html.escape
 BG, CARD, CARD2, LINE = "#0b1120", "#111a2e", "#16213a", "#24304a"
 TEXT, MUTED = "#e6eaf2", "#8a96ad"
-GREEN, RED, PURPLE, AMBER, BLUE = "#22c55e", "#f87171", "#a78bfa", "#fbbf24", "#38bdf8"
+GREEN, RED, PURPLE, AMBER, BLUE = "#22c55e", "#f87171", "#94a3b8", "#fbbf24", "#86efac"
 ASSETS = Path(__file__).resolve().parent / "assets"
 
 PERSON_SVG = (f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
@@ -26,8 +26,8 @@ CSS = f"""
 html, body, .stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea, .stApp h1, .stApp h2,
 .stApp h3, .stApp h4, .stApp button p, .stApp [data-testid="stMarkdownContainer"] {{
   font-family: 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif; }}
-.stApp {{ background: radial-gradient(1200px 600px at 10% -10%, #13224a 0%, transparent 60%),
-                      radial-gradient(900px 500px at 110% 0%, #1b1440 0%, transparent 55%), var(--bg); }}
+.stApp {{ background: radial-gradient(1200px 600px at 10% -10%, #14213a 0%, transparent 60%),
+                      radial-gradient(900px 500px at 110% 0%, #0f2420 0%, transparent 55%), var(--bg); }}
 [data-testid="stHeader"] {{ background: transparent; }}
 [data-testid="stHeader"], [data-testid="stHeader"] div {{ pointer-events: none; }}
 [data-testid="stHeader"] button, [data-testid="stHeader"] a, [data-testid="stHeader"] [role="button"] {{ pointer-events: auto; }}
@@ -41,7 +41,7 @@ h1, h2, h3 {{ letter-spacing: -.02em; }}
 .stTabs [data-testid="stTab"] {{ background: var(--card); border: 1px solid var(--line); border-radius: 999px;
   padding: 6px 14px; height: auto; margin: 0; }}
 .stTabs [data-testid="stTab"] p {{ font-size: 13px; font-weight: 600; }}
-.stTabs [data-testid="stTab"][aria-selected="true"] {{ background: #0c2a3f; border-color: var(--blue); }}
+.stTabs [data-testid="stTab"][aria-selected="true"] {{ background: #0f2a1c; border-color: var(--green); }}
 [data-testid="stForm"] {{ background: var(--card); border: 1px solid var(--line); border-radius: 18px; }}
 .st-key-navmenu {{ gap: 2px !important; }}
 .st-key-navmenu button {{ justify-content: flex-start !important; text-align: left !important; width: 100% !important;
@@ -54,7 +54,7 @@ h1, h2, h3 {{ letter-spacing: -.02em; }}
   background: rgba(34,197,94,.14) !important; color: #f1f5f9 !important; border-left: 3px solid #22c55e !important; }}
 .st-key-navmenu button > div {{ justify-content: flex-start !important; width: 100%; }}
 
-.ws-hero {{ background: linear-gradient(135deg, #12204a 0%, #161b3d 55%, #1d1236 100%); border: 1px solid #2a3a63;
+.ws-hero {{ background: linear-gradient(135deg, #162033 0%, #121a2a 55%, #0f2622 100%); border: 1px solid #2a3a4f;
   border-radius: 20px; padding: 22px 26px; margin-bottom: 16px; display: flex; justify-content: space-between;
   align-items: center; gap: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.35); }}
 .ws-kicker {{ font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--blue); text-transform: uppercase; }}
@@ -84,7 +84,7 @@ h1, h2, h3 {{ letter-spacing: -.02em; }}
 .wd-tbl td {{ padding: 9px 8px; border-bottom: 1px solid rgba(148,163,184,.10); text-align: right; white-space: nowrap; }}
 .wd-tbl th:nth-child(-n+2), .wd-tbl td:nth-child(-n+2) {{ text-align: left; }}
 .wd-tbl td.tot {{ font-size: 17px; font-weight: 800; }}
-.wd-tbl tr.me td {{ background: rgba(56,189,248,.07); }}
+.wd-tbl tr.me td {{ background: rgba(34,197,94,.08); }}
 .wd-scroll-x {{ overflow-x: auto; }}
 .wd-line {{ display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; padding: 8px 10px;
   border-radius: 12px; background: var(--card2); margin-bottom: 6px; border-left: 4px solid #3b4a68; font-size: 13.5px; }}
