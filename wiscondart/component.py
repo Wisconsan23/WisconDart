@@ -14,6 +14,17 @@ _bracket = st.components.v2.component(
 )
 
 
+_session = st.components.v2.component(
+    "wiscondart_session", html="", js=(STATIC / "session.js").read_text(encoding="utf-8"))
+
+
+def remember(*, save=None, clear=False, want=False):
+    """Inlog onthouden in de browser. Geeft de bewaarde refresh-token terug ('' = niets bewaard, None = nog onbekend)."""
+    res = _session(key="wd_session", data={"save": save, "clear": clear, "want": want},
+                   on_stored_change=lambda: None)
+    return getattr(res, "stored", None)
+
+
 def player_rows():
     info = bracket.players_info()
     return [{"s": p["slot"], "n": p["name"], "seed": p["seed"], "img": (info.get(p["id"]) or {}).get("photo")}

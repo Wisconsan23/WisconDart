@@ -113,6 +113,7 @@ def auth_page():
                 if st.form_submit_button("Inloggen", type="primary", use_container_width=True):
                     try:
                         db.sign_in(em.strip(), pw)
+                        st.session_state["forget"] = False
                         st.rerun()
                     except db.DBError as ex:
                         st.error(str(ex))
@@ -131,6 +132,7 @@ def auth_page():
                     else:
                         try:
                             if db.sign_up(em2.strip(), pw2, nm.strip()):
+                                st.session_state["forget"] = False
                                 st.rerun()
                             st.success("Account gemaakt. Bevestig je e-mailadres via de link in je mail en log daarna in.")
                         except db.DBError as ex:
@@ -516,7 +518,28 @@ def _admin_del(m):
 
 # ------------------------------------------------------------------ shell
 
+def keep_session():
+    """Inlog onthouden: na verversen de bewaarde sessie herstellen, en de actuele token steeds bijwerken.
+    Geeft False zolang nog niet bekend is of er een bewaarde sessie is (dan even niets tonen)."""
+    if DEMO:
+        return True
+    logged_in = db.user() is not None
+    stored = component.remember(save=db.refresh_token(), clear=st.session_state.get("forget", False),
+                                want=not logged_in and not st.session_state.get("forget", False))
+    if logged_in or st.session_state.get("forget"):
+        return True
+    if stored is None:                      # de browser heeft nog niet geantwoord
+        return False
+    if stored and not st.session_state.get("restore_tried") and db.restore(stored):
+        st.rerun()
+    st.session_state["restore_tried"] = True
+    return True
+
+
 def main():
+    if not keep_session():
+        st.markdown("<div class='ws-muted' style='padding:40px 0;text-align:center;'>Laden…</div>", unsafe_allow_html=True)
+        return
     if (not DEMO and not db.user()) or (DEMO and "welkom" in st.query_params):   # ?welkom: voorbeeld in demo
         auth_page()
         st.html(ui.footer())
@@ -539,6 +562,7 @@ def main():
             st.toggle("Demo: na de deadline", key="demo_after")
         if not DEMO and st.button("Uitloggen", use_container_width=True):
             db.sign_out()
+            st.session_state["forget"] = True       # ook de bewaarde inlog in deze browser wissen
             for k in ("bk", "page"):
                 st.session_state.pop(k, None)
             st.rerun()
