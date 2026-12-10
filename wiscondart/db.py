@@ -74,6 +74,20 @@ def sign_in(email, password):
     _store(_auth("token?grant_type=password", {"email": email, "password": password}))
 
 
+def restore(refresh_token):
+    """Inlog herstellen met een bewaarde refresh-token (na het verversen van de pagina). True als het lukt."""
+    try:
+        _store(_auth("token?grant_type=refresh_token", {"refresh_token": refresh_token}))
+        return True
+    except DBError:
+        return False
+
+
+def refresh_token():
+    a = st.session_state.get("auth")
+    return a["refresh_token"] if a else None
+
+
 def sign_out():
     st.session_state.pop("auth", None)
     st.session_state.pop("profile", None)
