@@ -327,6 +327,12 @@ def current_round(res):
 
 
 @st.fragment(run_every=config.AUTOREFRESH_SECONDS)
+def dh_active(r, out):
+    """'2/3': hoeveel van iemands Dark Horses nog niet zijn uitgeschakeld."""
+    js = bk.valid_jokers(r["b"].get("jokers") or [])
+    return f"{sum(1 for j in js if j not in out)}/{config.N_JOKERS}"
+
+
 def page_standings():
     res, scores = results()
     rows = []
@@ -358,6 +364,7 @@ def page_standings():
     if not rows:
         st.info("Nog geen ingediende brackets.")
         return
+    out = bk.eliminated(res)
     head = "".join(f"<th>{h}</th>" for h in ["#", "Deelnemer", "Totaal", *config.ROUND_SHORT, "★ " + config.JOKER_NAME, "Max"])
     body, rank, prev = "", 0, None
     for i, r in enumerate(rows):
@@ -365,7 +372,10 @@ def page_standings():
             rank, prev = i + 1, r["total"]
         cells = "".join(f"<td>{v or '·'}</td>" for v in r["per_round"])
         body += (f"<tr class='{'me' if r['id'] == me else ''}'><td>{rank}</td><td><b>{e(r['name'])}</b></td>"
-                 f"<td class='tot' style='color:{ui.BLUE}'>{r['total']}</td>{cells}<td style='color:{ui.AMBER}'>{r['joker']}</td>"
+                 f"<td class='tot' style='color:{ui.BLUE}'>{r['total']}</td>{cells}<td style='color:{ui.AMBER}'>{r['joker']}"
+                 f"<div style='margin-top:3px;'><span title='{e(config.JOKER_NAME_PLURAL)} nog in de race' "
+                 f"style='display:inline-block;background:#cbd5e1;color:#0b1120;border-radius:999px;padding:0 7px;"
+                 f"font-size:10.5px;font-weight:800;white-space:nowrap;line-height:17px;'>\u265e\ufe0e {dh_active(r, out)}</span></div></td>"
                  f"<td class='ws-muted'>{r['max']}</td></tr>")
     st.markdown(f"<div class='ws-card wd-scroll-x'><table class='wd-tbl'><tr>{head}</tr>{body}</table></div>", unsafe_allow_html=True)
 
