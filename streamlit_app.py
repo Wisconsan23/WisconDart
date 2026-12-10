@@ -227,6 +227,25 @@ def player_dialog(slot):
         st.caption(f"Bron: [PDC-spelerspagina]({info['url']}); opvallend dit jaar: Wikipedia (2026-seizoen)")
 
 
+def dark_horse_card(slot, res, out):
+    """Kaartje onder een Dark Horse-keuze: foto, naam, ranglijst en (tijdens het toernooi) de verdiende bonus."""
+    if slot is None:
+        return (f"<div class='wd-dh empty'><div class='wd-dh-ph'>🐎</div><div><div class='n'>Nog geen "
+                f"{e(config.JOKER_NAME)}</div><div class='s'>Kies een ongeplaatste speler</div></div></div>")
+    p = P[slot]
+    info = bk.players_info().get(p["id"]) or {}
+    rank = (f"Wereldranglijst #{info['ranking']}" if info.get("ranking")
+            else "Niet op de ranglijst" if info.get("unranked") else ("Internationale qualifier" if p["qualifier"] else ""))
+    wins = sum(1 for w in res.values() if w == slot)
+    if wins or slot in out:
+        state = (f"<span style='color:{ui.GREEN};font-weight:800;'>+{wins * config.JOKER_BONUS} ptn</span> · "
+                 + ("uitgeschakeld" if slot in out else "nog in de race"))
+    else:
+        state = e(rank)
+    return (f"<div class='wd-dh{' out' if slot in out else ''}'>{ui.avatar(info.get('photo'), 64)}<div>"
+            f"<div class='n'>{e(p['name'])}</div><div class='s'>{state}</div></div></div>")
+
+
 def page_bracket():
     if "bk" not in st.session_state:
         load_my_bracket()
@@ -252,7 +271,9 @@ def page_bracket():
     st.markdown(f"<div class='ws-label' style='margin:4px 0 6px;'>★ Jouw {e(config.JOKER_NAME_PLURAL)} · +{config.JOKER_BONUS} "
                 f"per gewonnen partij · geen geplaatste spelers</div>", unsafe_allow_html=True)
     opts = sorted((p["slot"] for p in P if p["slot"] not in SEEDED), key=lambda s: P[s]["name"])
-    jc = st.columns(config.N_JOKERS + 1)
+    with st.container(key="darkhorses"):
+        jc = st.columns(config.N_JOKERS, gap="medium")
+    out = bk.eliminated(res)
     for i in range(config.N_JOKERS):
         cur = b["jokers"][i] if i < len(b["jokers"]) else None
         if st.session_state.get(f"joker_{i}", "x") != cur:
@@ -260,6 +281,7 @@ def page_bracket():
         jc[i].selectbox(f"{config.JOKER_NAME} {i + 1}", [None] + opts, key=f"joker_{i}", on_change=on_joker, args=(i,),
                         format_func=lambda s: "Kies een speler…" if s is None else P[s]["name"],
                         disabled=locked, label_visibility="collapsed", placeholder="Kies een speler…")
+        jc[i].html(dark_horse_card(cur, res, out))
 
     component.render(key="bracket_cmp", picks=b["picks"], jokers=b["jokers"], locked=locked,
                      rev=f"{st.session_state.get('rev', 0)}:{b['status']}", saved_t=b["saved_t"], results=res,

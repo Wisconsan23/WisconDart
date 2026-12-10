@@ -54,6 +54,16 @@ h1, h2, h3 {{ letter-spacing: -.02em; }}
   background: rgba(34,197,94,.14) !important; color: #f1f5f9 !important; border-left: 3px solid #22c55e !important; }}
 .st-key-navmenu button > div {{ justify-content: flex-start !important; width: 100%; }}
 
+.st-key-darkhorses [data-baseweb="select"] > div {{ min-height: 50px; font-size: 15px; font-weight: 600; }}
+.wd-dh {{ display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line);
+  border-radius: 16px; padding: 12px 14px; margin: 8px 0 14px; min-height: 92px; box-sizing: border-box; }}
+.wd-dh .n {{ font-size: 16px; font-weight: 800; color: var(--text); }}
+.wd-dh .s {{ font-size: 12.5px; color: var(--muted); margin-top: 3px; }}
+.wd-dh .ws-av {{ box-shadow: 0 0 0 2.5px var(--amber); border-radius: 50%; flex: 0 0 auto; }}
+.wd-dh.empty {{ border-style: dashed; background: transparent; }}
+.wd-dh-ph {{ width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 28px; background: var(--card2); flex: 0 0 auto; }}
+.wd-dh.out {{ opacity: .6; }} .wd-dh.out .ws-av {{ box-shadow: 0 0 0 2.5px #475569; filter: grayscale(1); }}
 .ws-hero {{ background: linear-gradient(135deg, #162033 0%, #121a2a 55%, #0f2622 100%); border: 1px solid #2a3a4f;
   border-radius: 20px; padding: 22px 26px; margin-bottom: 16px; display: flex; justify-content: space-between;
   align-items: center; gap: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.35); }}
