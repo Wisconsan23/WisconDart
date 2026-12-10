@@ -121,8 +121,12 @@ def auth_page():
                 nm = st.text_input("Naam (zichtbaar in de stand)", max_chars=30)
                 em2 = st.text_input("E-mailadres", key="su_em", autocomplete="email")
                 pw2 = st.text_input("Wachtwoord (min. 6 tekens)", type="password", key="su_pw", autocomplete="new-password")
+                code = join_code()
+                jc = st.text_input("Deelnamecode", key="su_code", help="Krijg je van de organisator.") if code else ""
                 if st.form_submit_button("Account maken", type="primary", use_container_width=True):
-                    if not nm.strip():
+                    if code and jc.strip().casefold() != code.casefold():
+                        st.error("Onjuiste deelnamecode. Vraag de code aan de organisator.")
+                    elif not nm.strip():
                         st.error("Vul een naam in.")
                     else:
                         try:
@@ -133,6 +137,14 @@ def auth_page():
                             st.error(str(ex))
     with c2:
         st.markdown(rules_html(), unsafe_allow_html=True)
+
+
+def join_code():
+    """Deelnamecode uit de secrets (JOIN_CODE). Niet ingesteld = iedereen met de link kan een account maken."""
+    try:
+        return str(st.secrets.get("JOIN_CODE", "")).strip()
+    except Exception:
+        return ""
 
 
 def rules_html():
