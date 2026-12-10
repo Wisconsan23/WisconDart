@@ -424,6 +424,8 @@ def page_results():
 def page_admin():
     st.markdown(ui.hero("Alleen voor de beheerder", "Admin · uitslagen", "Handmatig invoeren of corrigeren. "
                         "De automatische ophaler (GitHub Actions) overschrijft handmatige uitslagen niet."), unsafe_allow_html=True)
+    if deadline_passed() and not DEMO:
+        _admin_late_submit()
     res, scores = results()
     r = st.segmented_control("Ronde", list(range(7)), format_func=lambda i: config.ROUND_SHORT[i],
                              default=current_round(res), key="adm_round")
@@ -443,6 +445,34 @@ def page_admin():
             _admin_set(m, win, sc)
         if cols[4].button("Wissen", key=f"adm_del_{m}", disabled=cur is None, use_container_width=True):
             _admin_del(m)
+
+
+def _admin_late_submit():
+    """Na de deadline: concepten die niet zijn ingediend, met een knop om ze alsnog te laten meedoen."""
+    try:
+        drafts = db.admin_drafts()
+    except db.DBError as ex:
+        st.caption(f"Niet-ingediende brackets niet geladen: {ex}")
+        return
+    if not drafts:
+        return
+    with st.expander(f"Niet ingediend ({len(drafts)}) · alsnog laten meedoen", expanded=True):
+        st.caption("Telt het concept zoals het nu is. Lege partijen leveren 0 punten op, "
+                   f"ontbrekende {config.JOKER_NAME_PLURAL} geen bonus. Voorspellingen veranderen niet.")
+        for d in drafts:
+            c = st.columns([3, 2, 2, 2])
+            c[0].markdown(f"**{e(d['display_name'])}**")
+            c[1].markdown(f"{d['filled']} / 127 partijen")
+            c[2].markdown(f"{d['jokers']} / {config.N_JOKERS} {e(config.JOKER_NAME_PLURAL)}")
+            if c[3].button("Toch laten meedoen", key=f"late_{d['user_id']}", use_container_width=True):
+                try:
+                    db.admin_submit(d["user_id"])
+                    submitted_brackets.clear()
+                    st.toast(f"{d['display_name']} doet mee.")
+                    st.rerun()
+                except db.DBError as ex:
+                    st.error(str(ex))
+    st.divider()
 
 
 def _admin_set(m, win, sc):
