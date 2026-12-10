@@ -203,28 +203,29 @@ def player_dialog(slot):
     info = bk.players_info().get(p["id"]) or {}
     seed = f"Seed {p['seed']}" if p["seed"] else ("Internationale qualifier" if p["qualifier"] else "Ongeplaatst")
     left = ui.avatar(info.get("photo"), 150)
-    if not info.get("url"):   # geen PDC-profielpagina: alleen de naam tonen
-        st.html(f"<div style='display:flex;gap:22px;align-items:center;flex-wrap:wrap;'>{left}<div>"
-                f"<div style='font-size:24px;font-weight:800;'>{e(p['name'])}</div>"
-                f"<div style='margin:6px 0 0;'>{ui.pill(seed, '#14532d', ui.GREEN)}</div></div></div>")
-        return
-    rows = [("Walk-on", info.get("walk_on")), ("Wereldranglijst", f"#{info['ranking']}" if info.get("ranking") else None),
-            ("Bijnaam", info.get("nickname"))]
+    has_page = bool(info.get("url"))
+    rank = f"#{info['ranking']}" if info.get("ranking") else ("Niet op de ranglijst" if info.get("unranked") else None)
+    if has_page:
+        rows = [("Walk-on", info.get("walk_on")), ("Wereldranglijst", rank), ("Bijnaam", info.get("nickname"))]
+    else:   # geen PDC-profielpagina: alleen wat we wel weten (ranglijst), verder niets invullen
+        rows = [("Wereldranglijst", rank)] if rank else []
     titles = info.get("titles") or []
     hl = info.get("highlights") or []
     body = "".join(f"<div style='margin-bottom:8px;'><div class='ws-label'>{k}</div><div style='font-size:15px;font-weight:600;'>"
                    f"{e(str(v)) if v else '<span class=ws-muted>–</span>'}</div></div>" for k, v in rows)
-    body += ("<div class='ws-label' style='margin-top:6px;'>Titels</div>" +
+    body += "" if not has_page else ("<div class='ws-label' style='margin-top:6px;'>Titels</div>" +
              ("<div style='font-size:13.5px;line-height:1.5;'>" + "<br>".join(e(t) for t in titles) + "</div>" if titles
               else "<div class='ws-muted'>–</div>"))
-    body += ("<div class='ws-label' style='margin-top:10px;'>Opvallend in 2026</div>" +
+    body += "" if not (has_page or hl) else ("<div class='ws-label' style='margin-top:10px;'>Opvallend in 2026</div>" +
              ("<div style='font-size:13.5px;line-height:1.5;'>" + "<br>".join(e(t) for t in hl[:3]) + "</div>" if hl
               else "<div class='ws-muted'>–</div>"))
     st.html(f"<div style='display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;'>{left}<div style='flex:1;min-width:220px;'>"
             f"<div style='font-size:24px;font-weight:800;'>{e(p['name'])}</div>"
             f"<div style='margin:4px 0 12px;'>{ui.pill(seed, '#14532d', ui.GREEN)}</div>{body}</div></div>")
-    if info.get("url"):
+    if has_page:
         st.caption(f"Bron: [PDC-spelerspagina]({info['url']}); opvallend dit jaar: Wikipedia (2026-seizoen)")
+    elif rows or hl:
+        st.caption("Geen PDC-spelerspagina. Bron: Wikipedia (PDC-ranglijst en 2026-seizoen)")
 
 
 def page_bracket():
