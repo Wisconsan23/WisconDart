@@ -1,0 +1,33 @@
+name: App wakker houden
+
+on:
+  # Elke 3 uur, alleen van 10 december tot en met 3 januari (finale). Daarna staat hij stil.
+  schedule:
+    - cron: "17 */3 10-31 12 *"
+    - cron: "17 */3 1-3 1 *"
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Alleen tijdens het WK 2026/27
+        id: window
+        run: |
+          today=$(date -u +%Y%m%d)
+          if [ "$today" -ge 20261210 ] && [ "$today" -le 20270103 ]; then echo "go=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.go == '1' || github.event_name == 'workflow_dispatch'
+      - uses: actions/setup-python@v5
+        if: steps.window.outputs.go == '1' || github.event_name == 'workflow_dispatch'
+        with:
+          python-version: "3.12"
+      - name: Browser openen en app wekken
+        if: steps.window.outputs.go == '1' || github.event_name == 'workflow_dispatch'
+        env:
+          APP_URL: ${{ vars.APP_URL || 'https://wiscondart.streamlit.app' }}
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+          python tools/keep_awake.py "$APP_URL"
