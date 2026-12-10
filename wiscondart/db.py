@@ -101,7 +101,8 @@ def _token():
 
 def _rest(method, path, *, params=None, json=None, prefer=None, auth=True):
     url, key = _cfg()
-    h = {"apikey": key, "Authorization": f"Bearer {(_token() if auth else None) or key}"}
+    bearer = (_token() if auth else None) or (key if key.startswith("eyJ") else None)   # nieuwe sb_-sleutels: geen Bearer
+    h = {"apikey": key, **({"Authorization": f"Bearer {bearer}"} if bearer else {})}
     if prefer:
         h["Prefer"] = prefer
     r = requests.request(method, f"{url}/rest/v1/{path}", params=params, json=json, headers=h, timeout=15)

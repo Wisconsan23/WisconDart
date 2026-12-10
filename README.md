@@ -10,7 +10,8 @@ Streamlit-app op Streamlit Community Cloud, Supabase voor accounts en opslag.
 2. **SQL Editor → New query**: plak de inhoud van `supabase/schema.sql` en klik **Run**.
 3. **Authentication → Sign In / Providers → Email**: zet *Confirm email* **uit** als vrienden direct moeten kunnen
    spelen (aan = eerst op een bevestigingslink klikken; de standaard Supabase-mail is beperkt tot een paar per uur).
-4. **Project Settings → API**: noteer de *Project URL*, de *anon public* key en de *service_role* key.
+4. **Project Settings → API Keys**: noteer de *Project URL* (Project Settings → Data API), de publishable/anon key en de
+   secret/service_role key. Zowel de nieuwe (`sb_publishable_…`/`sb_secret_…`) als de legacy-sleutels werken.
 5. Registreer jezelf in de app en maak jezelf admin (SQL Editor):
    `update public.profiles set is_admin = true where id = (select id from auth.users where email = 'JOUW@EMAIL');`
 
@@ -26,7 +27,7 @@ Streamlit-app op Streamlit Community Cloud, Supabase voor accounts en opslag.
 
 ### 3. GitHub Actions (automatische uitslagen)
 Repo → **Settings → Secrets and variables → Actions**: `SUPABASE_URL` en `SUPABASE_SERVICE_KEY` (de service_role key;
-nooit in de app of de repo zetten). De workflow `.github/workflows/results.yml` draait elke 10 minuten.
+nooit in de app of de repo zetten). De workflow `.github/workflows/results.yml` draait op WK-dagen elke 10 minuten tijdens de middag- en avondsessie, plus één inhaalrun na middernacht.
 
 ## Aanpassen
 - Punten, Joker-naam, bonus, deadline: `wiscondart/config.py` (deadline ook in `public.settings`, die dwingt hem af).

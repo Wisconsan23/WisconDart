@@ -115,7 +115,7 @@ def main():
             print(m, players[w]["name"], s)
         return
     url, key = os.environ["SUPABASE_URL"].rstrip("/"), os.environ["SUPABASE_SERVICE_KEY"]
-    h = {"apikey": key, "Authorization": f"Bearer {key}"}
+    h = {"apikey": key, **({"Authorization": f"Bearer {key}"} if key.startswith("eyJ") else {})}   # legacy of sb_secret_
     cur = requests.get(f"{url}/rest/v1/results", params={"select": "*"}, headers=h, timeout=30)
     cur.raise_for_status()
     existing = {row["match_no"]: row for row in cur.json()}
