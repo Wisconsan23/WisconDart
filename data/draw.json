@@ -1,0 +1,1160 @@
+{
+ "tournament": "PDC World Darts Championship 2026/27",
+ "venue": "Alexandra Palace, London",
+ "source": "Officiële loting 30-11-2026 (PDC), overgenomen uit en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
+ "first_match_utc": "2026-12-11T19:00:00Z",
+ "players": [
+  {
+   "slot": 0,
+   "section": 1,
+   "name": "Luke Littler",
+   "seed": 1,
+   "qualifier": false,
+   "flag": null,
+   "id": "luke-littler"
+  },
+  {
+   "slot": 1,
+   "section": 1,
+   "name": "Christian Kist",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "christian-kist"
+  },
+  {
+   "slot": 2,
+   "section": 1,
+   "name": "Maik Kuivenhoven",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "maik-kuivenhoven"
+  },
+  {
+   "slot": 3,
+   "section": 1,
+   "name": "Adam Sevada",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "adam-sevada"
+  },
+  {
+   "slot": 4,
+   "section": 1,
+   "name": "Joe Cullen",
+   "seed": 32,
+   "qualifier": false,
+   "flag": null,
+   "id": "joe-cullen"
+  },
+  {
+   "slot": 5,
+   "section": 1,
+   "name": "Tommy Morris",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "tommy-morris"
+  },
+  {
+   "slot": 6,
+   "section": 1,
+   "name": "Scott Williams",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "scott-williams"
+  },
+  {
+   "slot": 7,
+   "section": 1,
+   "name": "Jeffrey de Zwaan",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "jeffrey-de-zwaan"
+  },
+  {
+   "slot": 8,
+   "section": 1,
+   "name": "Chris Dobey",
+   "seed": 16,
+   "qualifier": false,
+   "flag": null,
+   "id": "chris-dobey"
+  },
+  {
+   "slot": 9,
+   "section": 1,
+   "name": "Cor Dekker",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "cor-dekker"
+  },
+  {
+   "slot": 10,
+   "section": 1,
+   "name": "Ian White",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "ian-white"
+  },
+  {
+   "slot": 11,
+   "section": 1,
+   "name": "Kam Weng Cheng",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "kam-weng-cheng"
+  },
+  {
+   "slot": 12,
+   "section": 1,
+   "name": "Kevin Doets",
+   "seed": 17,
+   "qualifier": false,
+   "flag": null,
+   "id": "kevin-doets"
+  },
+  {
+   "slot": 13,
+   "section": 1,
+   "name": "Dawid Herberg",
+   "seed": null,
+   "qualifier": true,
+   "flag": "POL",
+   "id": "dawid-herberg"
+  },
+  {
+   "slot": 14,
+   "section": 1,
+   "name": "Connor Scutt",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "connor-scutt"
+  },
+  {
+   "slot": 15,
+   "section": 1,
+   "name": "Carl Wilson",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "carl-wilson"
+  },
+  {
+   "slot": 16,
+   "section": 2,
+   "name": "James Wade",
+   "seed": 8,
+   "qualifier": false,
+   "flag": null,
+   "id": "james-wade"
+  },
+  {
+   "slot": 17,
+   "section": 2,
+   "name": "Beau Greaves",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "beau-greaves"
+  },
+  {
+   "slot": 18,
+   "section": 2,
+   "name": "Gabriel Clemens",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "gabriel-clemens"
+  },
+  {
+   "slot": 19,
+   "section": 2,
+   "name": "Mal Cuming",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "mal-cuming"
+  },
+  {
+   "slot": 20,
+   "section": 2,
+   "name": "Cameron Menzies",
+   "seed": 25,
+   "qualifier": false,
+   "flag": null,
+   "id": "cameron-menzies"
+  },
+  {
+   "slot": 21,
+   "section": 2,
+   "name": "Jack Drayton",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "jack-drayton"
+  },
+  {
+   "slot": 22,
+   "section": 2,
+   "name": "Jeffrey de Graaf",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "jeffrey-de-graaf"
+  },
+  {
+   "slot": 23,
+   "section": 2,
+   "name": "David Fidler",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "david-fidler"
+  },
+  {
+   "slot": 24,
+   "section": 2,
+   "name": "Nathan Aspinall",
+   "seed": 9,
+   "qualifier": false,
+   "flag": null,
+   "id": "nathan-aspinall"
+  },
+  {
+   "slot": 25,
+   "section": 2,
+   "name": "Jimmy van Schie",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "jimmy-van-schie"
+  },
+  {
+   "slot": 26,
+   "section": 2,
+   "name": "Callan Rydz",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "callan-rydz"
+  },
+  {
+   "slot": 27,
+   "section": 2,
+   "name": "Kaya Baysal",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "kaya-baysal"
+  },
+  {
+   "slot": 28,
+   "section": 2,
+   "name": "Rob Cross",
+   "seed": 24,
+   "qualifier": false,
+   "flag": null,
+   "id": "rob-cross"
+  },
+  {
+   "slot": 29,
+   "section": 2,
+   "name": "Derek Coulson",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "derek-coulson"
+  },
+  {
+   "slot": 30,
+   "section": 2,
+   "name": "Ricardo Pietreczko",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "ricardo-pietreczko"
+  },
+  {
+   "slot": 31,
+   "section": 2,
+   "name": "Daniel Klose",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "daniel-klose"
+  },
+  {
+   "slot": 32,
+   "section": 3,
+   "name": "Luke Humphries",
+   "seed": 4,
+   "qualifier": false,
+   "flag": null,
+   "id": "luke-humphries"
+  },
+  {
+   "slot": 33,
+   "section": 3,
+   "name": "Owen Bates",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "owen-bates"
+  },
+  {
+   "slot": 34,
+   "section": 3,
+   "name": "Bradley Brooks",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "bradley-brooks"
+  },
+  {
+   "slot": 35,
+   "section": 3,
+   "name": "Paul Krohne",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "paul-krohne"
+  },
+  {
+   "slot": 36,
+   "section": 3,
+   "name": "William O’Connor",
+   "seed": 29,
+   "qualifier": false,
+   "flag": null,
+   "id": "william-o-connor"
+  },
+  {
+   "slot": 37,
+   "section": 3,
+   "name": "Lihao Wen",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "lihao-wen"
+  },
+  {
+   "slot": 38,
+   "section": 3,
+   "name": "Ritchie Edhouse",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "ritchie-edhouse"
+  },
+  {
+   "slot": 39,
+   "section": 3,
+   "name": "Darius Labanauskas",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "darius-labanauskas"
+  },
+  {
+   "slot": 40,
+   "section": 3,
+   "name": "Josh Rock",
+   "seed": 13,
+   "qualifier": false,
+   "flag": null,
+   "id": "josh-rock"
+  },
+  {
+   "slot": 41,
+   "section": 3,
+   "name": "Adam Gawlas",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "adam-gawlas"
+  },
+  {
+   "slot": 42,
+   "section": 3,
+   "name": "James Hurrell",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "james-hurrell"
+  },
+  {
+   "slot": 43,
+   "section": 3,
+   "name": "Charlie Manby",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "charlie-manby"
+  },
+  {
+   "slot": 44,
+   "section": 3,
+   "name": "Jermaine Wattimena",
+   "seed": 20,
+   "qualifier": false,
+   "flag": null,
+   "id": "jermaine-wattimena"
+  },
+  {
+   "slot": 45,
+   "section": 3,
+   "name": "Jesus Salate",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "jesus-salate"
+  },
+  {
+   "slot": 46,
+   "section": 3,
+   "name": "Ricky Evans",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "ricky-evans"
+  },
+  {
+   "slot": 47,
+   "section": 3,
+   "name": "Darryl Pilgrim",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "darryl-pilgrim"
+  },
+  {
+   "slot": 48,
+   "section": 4,
+   "name": "Jonny Clayton",
+   "seed": 5,
+   "qualifier": false,
+   "flag": null,
+   "id": "jonny-clayton"
+  },
+  {
+   "slot": 49,
+   "section": 4,
+   "name": "Joe Hunt",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "joe-hunt"
+  },
+  {
+   "slot": 50,
+   "section": 4,
+   "name": "Cristo Reyes",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "cristo-reyes"
+  },
+  {
+   "slot": 51,
+   "section": 4,
+   "name": "Archie Self",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "archie-self"
+  },
+  {
+   "slot": 52,
+   "section": 4,
+   "name": "Andrew Gilding",
+   "seed": 28,
+   "qualifier": false,
+   "flag": null,
+   "id": "andrew-gilding"
+  },
+  {
+   "slot": 53,
+   "section": 4,
+   "name": "Lok Yin Lee",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "lok-yin-lee"
+  },
+  {
+   "slot": 54,
+   "section": 4,
+   "name": "Kim Huybrechts",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "kim-huybrechts"
+  },
+  {
+   "slot": 55,
+   "section": 4,
+   "name": "Haruki Muramatsu",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "haruki-muramatsu"
+  },
+  {
+   "slot": 56,
+   "section": 4,
+   "name": "Martin Schindler",
+   "seed": 12,
+   "qualifier": false,
+   "flag": null,
+   "id": "martin-schindler"
+  },
+  {
+   "slot": 57,
+   "section": 4,
+   "name": "Mario Vandenbogaerde",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "mario-vandenbogaerde"
+  },
+  {
+   "slot": 58,
+   "section": 4,
+   "name": "Karel Sedlacek",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "karel-sedlacek"
+  },
+  {
+   "slot": 59,
+   "section": 4,
+   "name": "David Munyua",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "david-munyua"
+  },
+  {
+   "slot": 60,
+   "section": 4,
+   "name": "Krzysztof Ratajski",
+   "seed": 21,
+   "qualifier": false,
+   "flag": null,
+   "id": "krzysztof-ratajski"
+  },
+  {
+   "slot": 61,
+   "section": 4,
+   "name": "Jim Long",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "jim-long"
+  },
+  {
+   "slot": 62,
+   "section": 4,
+   "name": "Sebastian Bialecki",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "sebastian-bialecki"
+  },
+  {
+   "slot": 63,
+   "section": 4,
+   "name": "Christian Perez",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "christian-perez"
+  },
+  {
+   "slot": 64,
+   "section": 5,
+   "name": "Gian van Veen",
+   "seed": 2,
+   "qualifier": false,
+   "flag": null,
+   "id": "gian-van-veen"
+  },
+  {
+   "slot": 65,
+   "section": 5,
+   "name": "Fred Krueger",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "fred-krueger"
+  },
+  {
+   "slot": 66,
+   "section": 5,
+   "name": "Peter Wright",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "peter-wright"
+  },
+  {
+   "slot": 67,
+   "section": 5,
+   "name": "Henry Coates",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "henry-coates"
+  },
+  {
+   "slot": 68,
+   "section": 5,
+   "name": "Daryl Gurney",
+   "seed": 31,
+   "qualifier": false,
+   "flag": null,
+   "id": "daryl-gurney"
+  },
+  {
+   "slot": 69,
+   "section": 5,
+   "name": "Andras Borbely",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "andras-borbely"
+  },
+  {
+   "slot": 70,
+   "section": 5,
+   "name": "Mensur Suljovic",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "mensur-suljovic"
+  },
+  {
+   "slot": 71,
+   "section": 5,
+   "name": "Stef Kosters",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "stef-kosters"
+  },
+  {
+   "slot": 72,
+   "section": 5,
+   "name": "Danny Noppert",
+   "seed": 15,
+   "qualifier": false,
+   "flag": null,
+   "id": "danny-noppert"
+  },
+  {
+   "slot": 73,
+   "section": 5,
+   "name": "Brayden Hall",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "brayden-hall"
+  },
+  {
+   "slot": 74,
+   "section": 5,
+   "name": "Justin Hood",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "justin-hood"
+  },
+  {
+   "slot": 75,
+   "section": 5,
+   "name": "Daniel Larsson",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "daniel-larsson"
+  },
+  {
+   "slot": 76,
+   "section": 5,
+   "name": "Gary Anderson",
+   "seed": 18,
+   "qualifier": false,
+   "flag": null,
+   "id": "gary-anderson"
+  },
+  {
+   "slot": 77,
+   "section": 5,
+   "name": "Jurjen van der Velde",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "jurjen-van-der-velde"
+  },
+  {
+   "slot": 78,
+   "section": 5,
+   "name": "Michael Smith",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "michael-smith"
+  },
+  {
+   "slot": 79,
+   "section": 5,
+   "name": "Brody Klinge",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "brody-klinge"
+  },
+  {
+   "slot": 80,
+   "section": 6,
+   "name": "Ross Smith",
+   "seed": 7,
+   "qualifier": false,
+   "flag": null,
+   "id": "ross-smith"
+  },
+  {
+   "slot": 81,
+   "section": 6,
+   "name": "Rusty-Jake Rodriguez",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "rusty-jake-rodriguez"
+  },
+  {
+   "slot": 82,
+   "section": 6,
+   "name": "Rob Owen",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "rob-owen"
+  },
+  {
+   "slot": 83,
+   "section": 6,
+   "name": "David Cameron",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "david-cameron"
+  },
+  {
+   "slot": 84,
+   "section": 6,
+   "name": "Niels Zonneveld",
+   "seed": 26,
+   "qualifier": false,
+   "flag": null,
+   "id": "niels-zonneveld"
+  },
+  {
+   "slot": 85,
+   "section": 6,
+   "name": "Gary Mawson",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "gary-mawson"
+  },
+  {
+   "slot": 86,
+   "section": 6,
+   "name": "Madars Razma",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "madars-razma"
+  },
+  {
+   "slot": 87,
+   "section": 6,
+   "name": "Paolo Nebrida",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "paolo-nebrida"
+  },
+  {
+   "slot": 88,
+   "section": 6,
+   "name": "Stephen Bunting",
+   "seed": 10,
+   "qualifier": false,
+   "flag": null,
+   "id": "stephen-bunting"
+  },
+  {
+   "slot": 89,
+   "section": 6,
+   "name": "Motomu Sakai",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "motomu-sakai"
+  },
+  {
+   "slot": 90,
+   "section": 6,
+   "name": "Lukas Wenig",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "lukas-wenig"
+  },
+  {
+   "slot": 91,
+   "section": 6,
+   "name": "Vicky Pruim",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "vicky-pruim"
+  },
+  {
+   "slot": 92,
+   "section": 6,
+   "name": "Dirk van Duijvenbode",
+   "seed": 23,
+   "qualifier": false,
+   "flag": null,
+   "id": "dirk-van-duijvenbode"
+  },
+  {
+   "slot": 93,
+   "section": 6,
+   "name": "Rudie van Staden",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "rudie-van-staden"
+  },
+  {
+   "slot": 94,
+   "section": 6,
+   "name": "Raymond van Barneveld",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "raymond-van-barneveld"
+  },
+  {
+   "slot": 95,
+   "section": 6,
+   "name": "Gemma Hayter",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "gemma-hayter"
+  },
+  {
+   "slot": 96,
+   "section": 7,
+   "name": "Gerwyn Price",
+   "seed": 3,
+   "qualifier": false,
+   "flag": null,
+   "id": "gerwyn-price"
+  },
+  {
+   "slot": 97,
+   "section": 7,
+   "name": "Raymond Smith",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "raymond-smith"
+  },
+  {
+   "slot": 98,
+   "section": 7,
+   "name": "Alan Soutar",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "alan-soutar"
+  },
+  {
+   "slot": 99,
+   "section": 7,
+   "name": "Alexander Merkx",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "alexander-merkx"
+  },
+  {
+   "slot": 100,
+   "section": 7,
+   "name": "Niko Springer",
+   "seed": 30,
+   "qualifier": false,
+   "flag": null,
+   "id": "niko-springer"
+  },
+  {
+   "slot": 101,
+   "section": 7,
+   "name": "Tom Bissell",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "tom-bissell"
+  },
+  {
+   "slot": 102,
+   "section": 7,
+   "name": "Brendan Dolan",
+   "seed": null,
+   "qualifier": false,
+   "flag": "IRL",
+   "id": "brendan-dolan"
+  },
+  {
+   "slot": 103,
+   "section": 7,
+   "name": "Ryuta Arihara",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "ryuta-arihara"
+  },
+  {
+   "slot": 104,
+   "section": 7,
+   "name": "Ryan Searle",
+   "seed": 14,
+   "qualifier": false,
+   "flag": null,
+   "id": "ryan-searle"
+  },
+  {
+   "slot": 105,
+   "section": 7,
+   "name": "Tom Sykes",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "tom-sykes"
+  },
+  {
+   "slot": 106,
+   "section": 7,
+   "name": "Mickey Mansell",
+   "seed": null,
+   "qualifier": false,
+   "flag": "IRL",
+   "id": "mickey-mansell"
+  },
+  {
+   "slot": 107,
+   "section": 7,
+   "name": "Cam Crabtree",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "cam-crabtree"
+  },
+  {
+   "slot": 108,
+   "section": 7,
+   "name": "Luke Woodhouse",
+   "seed": 19,
+   "qualifier": false,
+   "flag": null,
+   "id": "luke-woodhouse"
+  },
+  {
+   "slot": 109,
+   "section": 7,
+   "name": "Ben Robb",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "ben-robb"
+  },
+  {
+   "slot": 110,
+   "section": 7,
+   "name": "Richard Veenstra",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "richard-veenstra"
+  },
+  {
+   "slot": 111,
+   "section": 7,
+   "name": "Man Lok Leung",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "man-lok-leung"
+  },
+  {
+   "slot": 112,
+   "section": 8,
+   "name": "Michael van Gerwen",
+   "seed": 6,
+   "qualifier": false,
+   "flag": null,
+   "id": "michael-van-gerwen"
+  },
+  {
+   "slot": 113,
+   "section": 8,
+   "name": "Jose Marques",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "jose-marques"
+  },
+  {
+   "slot": 114,
+   "section": 8,
+   "name": "Keane Barry",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "keane-barry"
+  },
+  {
+   "slot": 115,
+   "section": 8,
+   "name": "Fallon Sherrock",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "fallon-sherrock"
+  },
+  {
+   "slot": 116,
+   "section": 8,
+   "name": "Ryan Joyce",
+   "seed": 27,
+   "qualifier": false,
+   "flag": null,
+   "id": "ryan-joyce"
+  },
+  {
+   "slot": 117,
+   "section": 8,
+   "name": "Leon Weber",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "leon-weber"
+  },
+  {
+   "slot": 118,
+   "section": 8,
+   "name": "Mike De Decker",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "mike-de-decker"
+  },
+  {
+   "slot": 119,
+   "section": 8,
+   "name": "Nitin Kumar",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "nitin-kumar"
+  },
+  {
+   "slot": 120,
+   "section": 8,
+   "name": "Wessel Nijman",
+   "seed": 11,
+   "qualifier": false,
+   "flag": null,
+   "id": "wessel-nijman"
+  },
+  {
+   "slot": 121,
+   "section": 8,
+   "name": "Jamai van den Herik",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "jamai-van-den-herik"
+  },
+  {
+   "slot": 122,
+   "section": 8,
+   "name": "Max Hopp",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "max-hopp"
+  },
+  {
+   "slot": 123,
+   "section": 8,
+   "name": "Greg Ritchie",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "greg-ritchie"
+  },
+  {
+   "slot": 124,
+   "section": 8,
+   "name": "Damon Heta",
+   "seed": 22,
+   "qualifier": false,
+   "flag": null,
+   "id": "damon-heta"
+  },
+  {
+   "slot": 125,
+   "section": 8,
+   "name": "Anton Ostlund",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "anton-ostlund"
+  },
+  {
+   "slot": 126,
+   "section": 8,
+   "name": "Dave Chisnall",
+   "seed": null,
+   "qualifier": false,
+   "flag": null,
+   "id": "dave-chisnall"
+  },
+  {
+   "slot": 127,
+   "section": 8,
+   "name": "Lisa Ashton",
+   "seed": null,
+   "qualifier": true,
+   "flag": null,
+   "id": "lisa-ashton"
+  }
+ ]
+}
