@@ -235,7 +235,7 @@ def page_bracket():
     locked = b["status"] == "submitted" or deadline_passed()
     miss = bk.missing(b["picks"], b["jokers"])
     n = sum(x is not None for x in b["picks"])
-    status = "Ingediend" if b["status"] == "submitted" else "Concept"
+    status = "Ingediend" if b["status"] == "submitted" else "Niet ingediend"
     st.markdown(ui.hero("PDC WK darts 2026/27 · Alexandra Palace", "Mijn bracket",
                         f"Deadline {fmt_dl()} · nog {countdown()}" if not deadline_passed() else "De deadline is verstreken: je bracket staat vast.",
                         ui.pill(status, ui.GREEN if status == "Ingediend" else "#334155", "#052e16" if status == "Ingediend" else ui.TEXT, 13)),
@@ -321,7 +321,7 @@ def page_standings():
         if not DEMO:
             try:
                 ps = db.participants()
-                lines = "".join(f"<tr><td>{e(p['display_name'])}</td><td>{ui.pill('Ingediend', ui.GREEN, '#052e16') if p['status'] == 'submitted' else ui.pill('Concept', '#334155')}</td></tr>"
+                lines = "".join(f"<tr><td>{e(p['display_name'])}</td><td>{ui.pill('Ingediend', ui.GREEN, '#052e16') if p['status'] == 'submitted' else ui.pill('Niet ingediend', '#422006', ui.AMBER)}</td></tr>"
                                 for p in ps)
                 st.markdown(f"<div class='ws-card'><h4>Deelnemers ({len(ps)})</h4><table class='wd-tbl'>{lines}</table></div>",
                             unsafe_allow_html=True)
