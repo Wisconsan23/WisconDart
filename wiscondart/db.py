@@ -144,6 +144,15 @@ def participants():
     return _rest("GET", "participants", params={"select": "*", "order": "display_name"})
 
 
+def admin_drafts():
+    """Niet-ingediende brackets met aantallen (alleen admin, alleen na de deadline)."""
+    return _rest("POST", "rpc/admin_drafts", json={}) or []
+
+
+def admin_submit(user_id):
+    return _rest("POST", "rpc/admin_submit", json={"target": user_id})
+
+
 def results():
     rows = _rest("GET", "results", params={"select": "*"}, auth=user() is not None)
     return rows
