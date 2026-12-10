@@ -39,9 +39,14 @@ EVENTS = [
 ]
 PRO_TOUR = "2026 PDC Pro Tour"
 # sectiekop op de Pro Tour-pagina -> (naam per toernooi, gewicht)
-TOUR_SECTIONS = {"Players Championships": ("Players Championship", 3), "European Tour": ("European Tour", 4),
-                 "Challenge Tour": ("Challenge Tour", 1.5), "Development Tour": ("Development Tour", 1.5),
-                 "Women's Series": ("Women's Series", 1.5)}
+# sectiekop op de Pro Tour-pagina -> (omschrijving, afkorting per toernooi, gewicht).
+# Bewust anders genoemd dan de tv-toernooien, zodat 'Players Championship 22' (vloertoernooi) niet verward wordt
+# met de Players Championship Finals (major).
+TOUR_SECTIONS = {"Players Championships": ("Pro Tour-vloertoernooi", "PC", 3),
+                 "European Tour": ("European Tour", "ET", 4),
+                 "Challenge Tour": ("Challenge Tour", "CT", 1.5),
+                 "Development Tour": ("Development Tour", "DT", 1.5),
+                 "Women's Series": ("Women's Series", "WS", 1.5)}
 RESULT = {3: "Winnaar", 2: "Finalist", 1: "Halve finale"}
 
 FLAG = re.compile(r"PDCFlagR?\|([^|}]+)")   # ook {{#invoke:DartsRankings|PDCFlag|Naam}}
@@ -140,7 +145,7 @@ def tour_results(text):
     for k, (pos, head) in enumerate(heads):
         if head not in TOUR_SECTIONS:
             continue
-        label, w = TOUR_SECTIONS[head]
+        label, abbr, w = TOUR_SECTIONS[head]
         end = heads[k + 1][0] if k + 1 < len(heads) else len(text)
         sec = text[pos:end]
         t0 = sec.find("{|")
@@ -152,7 +157,7 @@ def tour_results(text):
             rest = re.findall(r"\{\{PDCFlag\|([^|}]+)", row)
             no = re.search(r"#[^|\]]*?(\d+)\|(\d+)\]\]|^\s*\|\s*align=center\s*\|\s*(\d+)\s*$", row, re.M)
             num = next((g for g in (no.groups() if no else ()) if g), None)
-            ev = f"{label} {num}" if num else label
+            ev = (label, f"{abbr}{num}" if num else "")
             if win and rest:
                 found.append((win.group(1).strip(), 3, ev, w))
                 found.append((rest[0].strip(), 2, ev, w))
@@ -169,9 +174,11 @@ def main():
     report = []
 
     def add(nm, res, ev, w):
+        """ev = naam van een tv-toernooi, of (omschrijving, nummer) voor een Pro Tour-toernooi."""
         pid = by_name.get(nm.casefold())
         if pid:
-            best.setdefault(pid, []).append(((w * res, res, w), f"{RESULT[res]} {ev}"))
+            label, num = ev if isinstance(ev, tuple) else (ev, "")
+            best.setdefault(pid, []).append(((w * res, res, w), f"{RESULT[res]} {label}", num))
 
     for title, short, w in EVENTS:
         try:
@@ -192,17 +199,22 @@ def main():
     n = 0
     for pid, p in players.items():
         items = sorted(best.get(pid, []), key=lambda x: x[0], reverse=True)
-        # dezelfde soort uitslag (bv. 'Winnaar Players Championship') samenvoegen tot één regel met aantal
-        lines, seen = [], {}
-        for _, txt in items:
-            base = re.sub(r" \d+$", "", txt)
-            if base in seen:
-                seen[base] += 1
-                continue
-            seen[base] = 1
-            lines.append(base if base != txt else txt)
-        lines = [f"{l} ({seen[re.sub(r' \d+$', '', l)]}×)" if seen[re.sub(r' \d+$', '', l)] > 1 else l for l in lines]
-        lines = [re.sub(r"^(.*?) \d+ \((\d+×)\)$", r"\1 (\2)", l) for l in lines]
+        # dezelfde soort uitslag samenvoegen tot één regel, met de toernooinummers erbij (bv. 'PC22, PC31')
+        order, nums = [], {}
+        for _, txt, num in items:
+            if txt not in nums:
+                order.append(txt); nums[txt] = []
+            if num:
+                nums[txt].append(num)
+        lines = []
+        for txt in order:
+            ns = sorted(nums[txt], key=lambda x: int(re.sub(r"\D", "", x) or 0))
+            if not ns:
+                lines.append(txt)
+            elif len(ns) <= 3:
+                lines.append(f"{txt} ({', '.join(ns)})")
+            else:
+                lines.append(f"{txt} ({len(ns)}×)")
         p["highlights"] = lines[:3]
         n += bool(lines)
     pj.write_text(json.dumps(players, ensure_ascii=False, indent=1), encoding="utf-8")
