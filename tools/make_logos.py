@@ -94,9 +94,9 @@ def wd_c():
 def wd_icon():
     """Los icoon (favicon/header): bracket in cirkel, eindigend in een bullseye."""
     cx = cy = 32
-    br, ex, ey = bracket(9, cy - 37 * .6, .6, sw=3.6)
+    br, ex, ey = bracket(14, cy - 37 * .5, .5, sw=3.4)   # ruim binnen de cirkel
     body = (f"<circle cx='{cx}' cy='{cy}' r='29' fill='#0f172a' stroke='{SILVER2}' stroke-width='2.5'/>" + br +
-            f"<path d='M{ex:.1f} {ey:.1f} H50' stroke='{GREEN}' stroke-width='3.6' stroke-linecap='round'/>")
+            f"<path d='M{ex:.1f} {ey:.1f} H48' stroke='{GREEN}' stroke-width='3.4' stroke-linecap='round'/>")
     return svg(64, 64, body)
 
 
