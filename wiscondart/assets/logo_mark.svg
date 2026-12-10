@@ -1,0 +1,8 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 36'><defs><linearGradient id="track" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16a34a"/><stop offset=".55" stop-color="#22c55e"/><stop offset="1" stop-color="#2ad16b"/></linearGradient><linearGradient id="knob" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient><filter id="knobShadow" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.5" flood-color="#000" flood-opacity=".38"/></filter><filter id="inset" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/><feOffset dy="1.3" result="o"/><feComposite in="o" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="inner"/><feFlood flood-color="#052e16" flood-opacity=".55"/><feComposite in2="inner" operator="in" result="sh"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge></filter></defs>
+<rect x="1" y="1" width="62" height="32" rx="16" fill="url(#track)" filter="url(#inset)"/>
+<rect x="1.4" y="1.4" width="61.2" height="31.2" rx="15.6" fill="none" stroke="#000" stroke-opacity=".12" stroke-width=".8"/>
+<g filter="url(#knobShadow)"><circle cx="47" cy="17" r="14" fill="url(#knob)" stroke="#cbd5e1" stroke-width=".5"/></g>
+<g transform="translate(46 17)" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-9 -7.5 H-6 V-2.5 H-9 M-6 -5 H-2.5"/><path d="M-9 2.5 H-6 V7.5 H-9 M-6 5 H-2.5"/><path d="M-2.5 -5 V5 M-2.5 0 H3"/></g>
+<circle cx="52.4" cy="17" r="2.7" fill="#22c55e" stroke="#0f172a" stroke-width="1.1"/>
+<circle cx="52.4" cy="17" r=".95" fill="#ef4444"/>
+</svg>
