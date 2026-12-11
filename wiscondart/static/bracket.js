@@ -155,7 +155,8 @@ function match(m, r, p, pl, jokers, res, out, jname) {
     let cls = "wd-p";
     if (w != null) cls += w === s ? " win" : " lose";
     if (actual != null && w === s) cls += actual === s ? " ok" : " bad";
-    if (out.has(s) && actual == null) cls += " out";
+    // uitgeschakeld: overal doorstrepen; lichtrood waar jij hem hebt laten winnen of laten doorgaan
+    if (out.has(s)) cls += " out" + ((w === s || r > 0) && !cls.includes(" bad") ? " bad" : "");
     const seed = x.seed ? `<span class="sd">${x.seed}</span>` : "";
     const jk = jokers.has(s) ? `<span class="jk" title="${esc(jname)}">★</span>` : "";
     return `<div class="${cls}" data-pick="${s}" data-m="${m}" title="${esc(x.n)} wint deze partij">
