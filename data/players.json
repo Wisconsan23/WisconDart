@@ -72,7 +72,7 @@
  },
  "tommy-morris": {
   "url": "https://www.pdc.tv/players/tommy-morris",
-  "photo": null,
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Tommy_Morris.png/250px-Tommy_Morris.png",
   "nickname": "The Gun",
   "country": null,
   "ranking": 69,
@@ -84,7 +84,12 @@
    "Winnaar Pro Tour-vloertoernooi (PC34)",
    "Halve finale Players Championship Finals",
    "Finalist Pro Tour-vloertoernooi (PC32)"
-  ]
+  ],
+  "photo_credit": {
+   "artist": "Oche180",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tommy_Morris.png"
+  }
  },
  "scott-williams": {
   "url": "https://www.pdc.tv/players/scott-williams",
@@ -383,7 +388,7 @@
  },
  "kaya-baysal": {
   "url": "https://www.pdc.tv/players/kaya-baysal",
-  "photo": null,
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Kaya_Baysal.png/250px-Kaya_Baysal.png",
   "nickname": "Long Pockets",
   "country": null,
   "ranking": null,
@@ -395,7 +400,12 @@
    "Winnaar Development Tour (DT24)",
    "Finalist Development Tour (DT16)"
   ],
-  "unranked": true
+  "unranked": true,
+  "photo_credit": {
+   "artist": "Oche180",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kaya_Baysal.png"
+  }
  },
  "rob-cross": {
   "url": "https://www.pdc.tv/players/rob-cross",
@@ -503,7 +513,7 @@
  },
  "paul-krohne": {
   "url": "https://www.pdc.tv/players/paul-krohne",
-  "photo": null,
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Paul_Krohne_%28Dutch_Open_2026%29.png/250px-Paul_Krohne_%28Dutch_Open_2026%29.png",
   "nickname": null,
   "country": null,
   "ranking": 145,
@@ -511,7 +521,12 @@
   "titles": [
    "Nog geen PDC-titels"
   ],
-  "highlights": []
+  "highlights": [],
+  "photo_credit": {
+   "artist": "Darts Actueel",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Paul_Krohne_(Dutch_Open_2026).png"
+  }
  },
  "william-o-connor": {
   "url": "https://www.pdc.tv/players/william-o-connor",
@@ -575,7 +590,13 @@
    "Winnaar Development Tour (DT15)",
    "Finalist Development Tour (DT19)"
   ],
-  "ranking": 98
+  "ranking": 98,
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Adam_Gawlas.jpg/250px-Adam_Gawlas.jpg",
+  "photo_credit": {
+   "artist": "DarthBob",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Adam_Gawlas.jpg"
+  }
  },
  "james-hurrell": {
   "url": "https://www.pdc.tv/players/james-hurrell",
@@ -1016,7 +1037,7 @@
  },
  "daniel-larsson": {
   "url": "https://www.pdc.tv/players/daniel-larsson",
-  "photo": null,
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Daniel_Larsson_Darts_Actueel_2022.jpg/250px-Daniel_Larsson_Darts_Actueel_2022.jpg",
   "nickname": null,
   "country": null,
   "ranking": null,
@@ -1025,7 +1046,12 @@
    "Nog geen PDC-titels"
   ],
   "highlights": [],
-  "unranked": true
+  "unranked": true,
+  "photo_credit": {
+   "artist": "Darts Actueel on YouTube",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Daniel_Larsson_Darts_Actueel_2022.jpg"
+  }
  },
  "gary-anderson": {
   "url": "https://www.pdc.tv/players/gary-anderson",
@@ -1186,7 +1212,13 @@
  },
  "paolo-nebrida": {
   "highlights": [],
-  "ranking": 138
+  "ranking": 138,
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Paolo_Nebrida_-_22.12.2024.png/250px-Paolo_Nebrida_-_22.12.2024.png",
+  "photo_credit": {
+   "artist": "DARTS NOW",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Paolo_Nebrida_-_22.12.2024.png"
+  }
  },
  "stephen-bunting": {
   "url": "https://www.pdc.tv/players/stephen-bunting",
@@ -1500,7 +1532,7 @@
  },
  "man-lok-leung": {
   "url": "https://www.pdc.tv/players/man-lok-leung",
-  "photo": null,
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Hugo_Leung_%28cropped%29.jpg/250px-Hugo_Leung_%28cropped%29.jpg",
   "nickname": "The Challenger",
   "country": null,
   "ranking": null,
@@ -1509,7 +1541,12 @@
    "Nog geen PDC-titels"
   ],
   "highlights": [],
-  "unranked": true
+  "unranked": true,
+  "photo_credit": {
+   "artist": "Hkdarts",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hugo_Leung_(cropped).jpg"
+  }
  },
  "michael-van-gerwen": {
   "url": "https://www.pdc.tv/players/michael-van-gerwen",
@@ -1559,7 +1596,13 @@
    "Winnaar Women's Series (WS18)",
    "Finalist Women's Series (WS3, WS5, WS7)"
   ],
-  "unranked": true
+  "unranked": true,
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Fallon_Sherrock_-_2022_%28cropped%29.jpg/250px-Fallon_Sherrock_-_2022_%28cropped%29.jpg",
+  "photo_credit": {
+   "artist": "Sven Mandel",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Fallon_Sherrock_-_2022_(cropped).jpg"
+  }
  },
  "ryan-joyce": {
   "url": "https://www.pdc.tv/players/ryan-joyce",
@@ -1708,6 +1751,12 @@
    "Winnaar Women's Series (WS5, WS15, WS17)",
    "Finalist Women's Series (5×)"
   ],
-  "ranking": 158
+  "ranking": 158,
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Lisa_Ashton_2025.png/250px-Lisa_Ashton_2025.png",
+  "photo_credit": {
+   "artist": "DARTS NOW",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lisa_Ashton_2025.png"
+  }
  }
 }

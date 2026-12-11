@@ -226,6 +226,9 @@ def player_dialog(slot):
         st.caption(f"Bron: [PDC-spelerspagina]({info['url']}); opvallend dit jaar: Wikipedia (2026-seizoen)")
     elif rows or hl:
         st.caption("Geen PDC-spelerspagina. Bron: Wikipedia (PDC-ranglijst en 2026-seizoen)")
+    cr = info.get("photo_credit")
+    if cr:
+        st.caption(f"Foto: {cr['artist']} · [{cr['license']}, Wikimedia Commons]({cr['page']})")
 
 
 def dark_horse_card(slot, res, out):
