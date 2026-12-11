@@ -464,10 +464,10 @@ def show_predictions(row, res, scores):
     if key not in st.session_state:
         st.session_state[key] = current_round(res)
     c1, c2, c3 = st.columns([1, 4, 1])
-    if c1.button("◀", use_container_width=True, disabled=st.session_state[key] == 0):
-        st.session_state[key] -= 1
-    if c3.button("▶", use_container_width=True, disabled=st.session_state[key] == 6):
-        st.session_state[key] += 1
+    def step(d):   # callback: de ronde is al aangepast voordat de knoppen (en hun 'disabled') getekend worden
+        st.session_state[key] = min(6, max(0, st.session_state[key] + d))
+    c1.button("◀", use_container_width=True, disabled=st.session_state[key] == 0, on_click=step, args=(-1,))
+    c3.button("▶", use_container_width=True, disabled=st.session_state[key] == 6, on_click=step, args=(1,))
     r = st.session_state[key]
     c2.markdown(f"<div style='text-align:center;font-size:18px;font-weight:800;padding-top:4px;'>{config.ROUND_NAMES[r]} "
                 f"<span class='ws-muted'>· {config.ROUND_POINTS[r]} ptn per juiste winnaar · {row['per_round'][r]} ptn gescoord</span></div>",
