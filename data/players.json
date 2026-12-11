@@ -756,7 +756,13 @@
  },
  "lok-yin-lee": {
   "highlights": [],
-  "unranked": true
+  "unranked": true,
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Lok_Yin_Lee_2024.jpg/250px-Lok_Yin_Lee_2024.jpg",
+  "photo_credit": {
+   "artist": "DARTS NOW",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lok_Yin_Lee_2024.jpg"
+  }
  },
  "kim-huybrechts": {
   "url": "https://www.pdc.tv/players/kim-huybrechts",
@@ -1724,7 +1730,7 @@
  },
  "anton-ostlund": {
   "url": "https://www.pdc.tv/players/anton-ostlund",
-  "photo": null,
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Anton_%C3%96stlund_svensk_dartspelare.jpg/250px-Anton_%C3%96stlund_svensk_dartspelare.jpg",
   "nickname": "One-Ton",
   "country": null,
   "ranking": 131,
@@ -1732,7 +1738,12 @@
   "titles": [
    "Nog geen PDC-titels"
   ],
-  "highlights": []
+  "highlights": [],
+  "photo_credit": {
+   "artist": "JerryKB",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Anton_%C3%96stlund_svensk_dartspelare.jpg"
+  }
  },
  "dave-chisnall": {
   "url": "https://www.pdc.tv/players/dave-chisnall",
