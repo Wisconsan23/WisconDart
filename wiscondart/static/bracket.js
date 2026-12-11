@@ -30,12 +30,13 @@ function viewMatches(v) {
 const viewCount = (v) => v < 4 ? 31 : 7;
 function viewDone(v, p) { let n = 0; for (const [, ms] of viewMatches(v)) for (const m of ms) if (p[m] != null) n++; return n; }
 
+// slot -> ronde waarin hij verloor
 function eliminatedSet(res) {
-  const out = new Set();
+  const out = new Map();
   for (const k of Object.keys(res)) {
     const m = +k, w = res[k];
     const [a, b] = entrants(m, res);
-    for (const s of [a, b]) if (s != null && s !== w) out.add(s);
+    for (const s of [a, b]) if (s != null && s !== w) out.set(s, roundOf(m));
   }
   return out;
 }
@@ -155,8 +156,9 @@ function match(m, r, p, pl, jokers, res, out, jname) {
     let cls = "wd-p";
     if (w != null) cls += w === s ? " win" : " lose";
     if (actual != null && w === s) cls += actual === s ? " ok" : " bad";
-    // uitgeschakeld: overal doorstrepen; lichtrood waar jij hem hebt laten winnen of laten doorgaan
-    if (out.has(s)) cls += " out" + ((w === s || r > 0) && !cls.includes(" bad") ? " bad" : "");
+    // uitgeschakeld: vanaf de ronde waarin hij verloor doorstrepen (eerdere, gewonnen rondes blijven groen);
+    // lichtrood waar jij hem hebt laten winnen of laten doorgaan
+    if (out.has(s) && out.get(s) <= r) cls += " out" + ((w === s || r > 0) && !cls.includes(" bad") ? " bad" : "");
     const seed = x.seed ? `<span class="sd">${x.seed}</span>` : "";
     const jk = jokers.has(s) ? `<span class="jk" title="${esc(jname)}">★</span>` : "";
     return `<div class="${cls}" data-pick="${s}" data-m="${m}" title="${esc(x.n)} wint deze partij">
