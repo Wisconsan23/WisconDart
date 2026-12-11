@@ -48,7 +48,8 @@
 .wd-p.lose .av { opacity:.55; }
 .wd-p.ok { background:rgba(34,197,94,.18); } .wd-p.ok::before { background:var(--green); }
 .wd-p.bad { background:rgba(248,113,113,.16); } .wd-p.bad::before { background:var(--red); }
-.wd-p.out .nm { text-decoration:line-through; color:#7c879c; }
+.wd-p.out .nm { text-decoration:line-through; color:#7c879c; } .wd-p.out .av { opacity:.5; filter:grayscale(1); }
+.wd-p.out.bad .nm { color:#fca5a5; text-decoration-color:#f87171; }
 .wd-p.empty { cursor:default; } .wd-p.empty:hover { background:transparent; }
 .wd-p.empty .nm { color:#55617a; font-style:italic; font-weight:500; }
 .locked .wd-p { cursor:default; } .locked .wd-p:hover { background:inherit; }

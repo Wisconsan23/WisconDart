@@ -104,6 +104,10 @@ h1, h2, h3 {{ letter-spacing: -.02em; }}
 .wd-line .who span {{ overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
 .wd-line .r {{ justify-content: flex-end; text-align: right; }}
 .wd-line s {{ color: var(--muted); }}
+.wd-day {{ font-size: 15px; font-weight: 800; margin: 16px 0 2px; color: var(--text); }}
+.wd-day:first-child {{ margin-top: 2px; }}
+.wd-sess {{ font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+           margin: 6px 0 6px; }}
 .wd-foot {{ margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; align-items: center;
   gap: 10px; color: var(--muted); font-size: 12px; }}
 @media (max-width: 640px) {{ .ws-title {{ font-size: 23px; }} .ws-hero {{ flex-direction: column; align-items: flex-start; padding: 18px; }}

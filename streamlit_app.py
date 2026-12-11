@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 import streamlit as st
 
-from wiscondart import bracket as bk, config, db, ui
+from wiscondart import bracket as bk, config, db, ui, wiki
 from wiscondart import component
 
 # Streamlit Cloud laadt na een update soms alleen dit bestand opnieuw en houdt oude versies van de
@@ -63,10 +63,40 @@ def _results_cached(_bust=0):
             {int(r["match_no"]): (r.get("score") or "") for r in rows})
 
 
+@st.cache_data(ttl=90, show_spinner=False)
+def _wiki():
+    """Uitslagen en schema rechtstreeks van Wikipedia (zelfde bron als de GitHub-ophaler, maar zonder op die
+    te wachten). Lukt het ophalen niet, dan leeg: dan tellen alleen de uitslagen in de database."""
+    try:
+        text = wiki.fetch(timeout=12)
+        return wiki.results(text, P), wiki.schedule(text, P)
+    except Exception:
+        return {}, {}
+
+
+def match_schedule():
+    """{partij: {"start": datetime UTC, "order": n}}; alleen partijen die al met namen in het schema staan."""
+    return _wiki()[1]
+
+
 def results():
     if DEMO:
         return st.session_state.setdefault("demo_results", {}), st.session_state.setdefault("demo_scores", {})
-    return _results_cached(st.session_state.get("res_bust", 0))
+    res, scores = _results_cached(st.session_state.get("res_bust", 0))
+    live = _wiki()[0]
+    if live:   # database (en handmatige admin-uitslagen) gaat voor; Wikipedia vult aan wat er nog niet in staat
+        res, scores = dict(res), dict(scores)
+        for m, (w, sc) in live.items():
+            if m not in res:
+                res[m], scores[m] = w, sc
+        res = {m: w for m, w in res.items() if _reachable(m, res)}
+    return res, scores
+
+
+def _reachable(m, res):
+    """Een uitslag telt alleen als de winnaar volgens eerdere uitslagen echt in die partij stond."""
+    a, c = bk.actual_entrants(m, res)
+    return res[m] in (a, c)
 
 
 @st.cache_data(ttl=60, show_spinner=False)
@@ -328,6 +358,34 @@ def page_bracket():
 
 # ------------------------------------------------------------------ stand
 
+DAYS_NL = ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"]
+MONTHS_NL = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober",
+             "november", "december"]
+
+
+def by_schedule(ms, line):
+    """De partijen ms in speelvolgorde, gegroepeerd per dag en sessie (tijden in NL-tijd). Partijen die nog niet
+    met namen in het schema staan, komen onderaan zonder datum. line(m) geeft de html van één partij."""
+    sch = match_schedule()
+    known = sorted((m for m in ms if m in sch), key=lambda m: (sch[m]["start"], sch[m]["order"]))
+    html, day, sess = "", None, None
+    for m in known:
+        t = sch[m]["start"].astimezone(NL)
+        if t.date() != day:
+            day, sess = t.date(), None
+            html += (f"<div class='wd-day'>{DAYS_NL[t.weekday()].capitalize()} {t.day} {MONTHS_NL[t.month - 1]}</div>")
+        if t != sess:
+            sess = t
+            html += f"<div class='wd-sess'>{'Middagsessie' if t.hour < 17 else 'Avondsessie'} · vanaf {t:%H:%M}</div>"
+        html += line(m)
+    rest = [m for m in ms if m not in sch]
+    if rest:
+        if known:
+            html += "<div class='wd-day'>Datum nog niet bekend</div>"
+        html += "".join(line(m) for m in rest)
+    return html
+
+
 def current_round(res):
     for r in range(7):
         if any(m not in res for m in range(bk.OFFSETS[r], bk.OFFSETS[r] + bk.SIZES[r])):
@@ -375,11 +433,13 @@ def page_standings():
         return
     out = bk.eliminated(res)
     head = "".join(f"<th>{h}</th>" for h in ["#", "Deelnemer", "Totaal", *config.ROUND_SHORT, "★ " + config.JOKER_NAME, "Max"])
+    # een ronde krijgt een getal (ook 0) zodra er in die ronde iets is gespeeld; latere rondes blijven een puntje
+    started = [any(m in res for m in range(bk.OFFSETS[k], bk.OFFSETS[k] + bk.SIZES[k])) for k in range(7)]
     body, rank, prev = "", 0, None
     for i, r in enumerate(rows):
         if r["total"] != prev:
             rank, prev = i + 1, r["total"]
-        cells = "".join(f"<td>{v or '·'}</td>" for v in r["per_round"])
+        cells = "".join(f"<td>{v}</td>" if started[i] else "<td class='ws-muted'>·</td>" for i, v in enumerate(r["per_round"]))
         body += (f"<tr class='{'me' if r['id'] == me else ''}'><td>{rank}</td><td><b>{e(r['name'])}</b></td>"
                  f"<td class='tot' style='color:{ui.BLUE}'>{r['total']}</td>{cells}<td style='color:{ui.AMBER}'>{r['joker']}"
                  f"<div style='margin-top:3px;'><span title='{e(config.JOKER_NAME_PLURAL)} nog in de race' "
@@ -413,8 +473,8 @@ def show_predictions(row, res, scores):
                 f"<span class='ws-muted'>· {config.ROUND_POINTS[r]} ptn per juiste winnaar · {row['per_round'][r]} ptn gescoord</span></div>",
                 unsafe_allow_html=True)
     info = bk.players_info()
-    lines = ""
-    for m in range(bk.OFFSETS[r], bk.OFFSETS[r] + bk.SIZES[r]):
+
+    def line(m):
         pk = picks[m]
         w = res.get(m)
         a, c = bk.actual_entrants(m, res)
@@ -425,8 +485,8 @@ def show_predictions(row, res, scores):
             if w is not None:
                 cls = "ok" if w == pk else "bad"
             else:
-                cls = ""
-            nm = f"<s>{nm}</s>" if (pk in out and w is None) else nm
+                cls = "bad" if pk in out else ""      # jouw speler ligt er al uit: deze partij kan niet meer goed
+            nm = f"<s>{nm}</s>" if pk in out else nm
             left = f"{ui.avatar((info.get(P[pk]['id']) or {}).get('photo'), 26, P[pk]['name'])}<span><b>{nm}</b></span>"
         if w is not None:
             mid = f"<span class='ws-muted'>{e(scores.get(m, ''))}</span>"
@@ -434,7 +494,8 @@ def show_predictions(row, res, scores):
         else:
             vs = " – ".join(e(P[s]["name"]) if s is not None else "?" for s in (a, c))
             mid, right = "<span class='ws-muted'>nog te spelen</span>", f"<span class='ws-muted'>{vs}</span>"
-        lines += f"<div class='wd-line {cls}'><div class='who'>{left}</div>{mid}<div class='who r'>{right}</div></div>"
+        return f"<div class='wd-line {cls}'><div class='who'>{left}</div>{mid}<div class='who r'>{right}</div></div>"
+    lines = by_schedule(range(bk.OFFSETS[r], bk.OFFSETS[r] + bk.SIZES[r]), line)
     st.markdown(f"<div class='ws-card'><div class='ws-between ws-label' style='display:flex;justify-content:space-between;"
                 f"margin-bottom:8px;'><span>Voorspelling van {e(row['name'])}</span><span>Werkelijke winnaar</span></div>{lines}</div>",
                 unsafe_allow_html=True)
@@ -456,8 +517,8 @@ def page_results():
                              default=current_round(res), key="res_round", label_visibility="collapsed")
     r = current_round(res) if r is None else r
     info = bk.players_info()
-    lines = ""
-    for m in range(bk.OFFSETS[r], bk.OFFSETS[r] + bk.SIZES[r]):
+
+    def line(m):
         a, c = bk.actual_entrants(m, res)
         w = res.get(m)
 
@@ -469,8 +530,9 @@ def page_results():
             av = ui.avatar((info.get(P[s]["id"]) or {}).get("photo"), 26, P[s]["name"])
             return f"<span>{nm}</span>{av}" if right else f"{av}<span>{nm}</span>"
         mid = e(scores.get(m, "")) if w is not None else "<span class='ws-muted'>–</span>"
-        lines += (f"<div class='wd-line {'ok' if w is not None else ''}'><div class='who'>{side(a)}</div>"
-                  f"<b>{mid}</b><div class='who r'>{side(c, True)}</div></div>")
+        return (f"<div class='wd-line {'ok' if w is not None else ''}'><div class='who'>{side(a)}</div>"
+                f"<b>{mid}</b><div class='who r'>{side(c, True)}</div></div>")
+    lines = by_schedule(range(bk.OFFSETS[r], bk.OFFSETS[r] + bk.SIZES[r]), line)
     st.markdown(f"<div class='ws-card'>{lines}</div>", unsafe_allow_html=True)
 
 

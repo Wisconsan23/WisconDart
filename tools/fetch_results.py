@@ -12,101 +12,22 @@ Gebruik (GitHub Actions): SUPABASE_URL en SUPABASE_SERVICE_KEY als omgevingsvari
 """
 import json
 import os
-import re
 import sys
-import unicodedata
 from pathlib import Path
 
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-URL = "https://en.wikipedia.org/w/index.php?title=2027_PDC_World_Darts_Championship&action=raw"
-UA = "WisconDartBot/1.0 (private bracket pool; results poller every 10 min)"   # Wikimedia vraagt een eigen UA
-OFFSETS = [0, 64, 96, 112, 120, 124, 126]
-SETS_TO_WIN = [3, 3, 4, 4, 5, 6, 7]
-
-
-def norm(s):
-    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z]", "", s)
-
-
-def team_name(raw):
-    m = re.search(r"PDCFlag\|(.*?)\}\}", raw)
-    if m:
-        parts = m.group(1).split("|")
-        t = next((p[4:] for p in parts if p.startswith("txt=")), None)
-        return (t or parts[0]).strip()
-    m = re.search(r"\[\[(?:[^\]|]*\|)?([^\]|]+)\]\]", raw)
-    return m.group(1).strip() if m else ""
-
-
-def parse(wikitext):
-    """[(naamA, setsA, naamB, setsB)] uit alle bracket-blokken."""
-    out = []
-    for block in re.split(r"\{\{#invoke:bracket\|", wikitext)[1:]:
-        block = block.split("\n}}", 1)[0]
-        teams, scores = {}, {}
-        for rd, n, val in re.findall(r"\|\s*RD(\d)-team(\d+)\s*=\s*(.*)", block):
-            teams[(int(rd), int(n))] = team_name(val)
-        for rd, n, val in re.findall(r"\|\s*RD(\d)-score(\d+)\s*=\s*([^|\n]*)", block):
-            v = re.sub(r"<[^>]*>|'''", "", val).strip()
-            scores[(int(rd), int(n))] = int(v) if v.isdigit() else None
-        for (rd, n), a in teams.items():
-            if n % 2 == 1 and (rd, n + 1) in teams:
-                out.append((a, scores.get((rd, n)), teams[(rd, n + 1)], scores.get((rd, n + 1))))
-    return out
-
-
-def results_from(pairs, players):
-    slot = {norm(p["name"]): p["slot"] for p in players}
-    found, unknown, inferred = {}, set(), {}
-    for a, sa, b, sb in pairs:
-        if not a or not b or sa is None or sb is None:
-            continue
-        x, y = slot.get(norm(a)), slot.get(norm(b))
-        if x is None or y is None:
-            unknown.update(n for n, s in ((a, x), (b, y)) if s is None)
-            continue
-        r = (x ^ y).bit_length() - 1          # ronde waarin deze twee elkaar treffen
-        if r > 6:
-            continue
-        m = OFFSETS[r] + (x >> (r + 1))
-        need = SETS_TO_WIN[r]
-        if max(sa, sb) != need or sa == sb:
-            continue                           # nog bezig of onvolledig
-        w, score = (x, f"{sa}-{sb}") if sa > sb else (y, f"{sb}-{sa}")
-        found[m] = (w, score)
-        # beide spelers hebben hun vorige partij gewonnen (ook bij een walkover zonder score in de bron)
-        for rr in range(r, 0, -1):
-            for p in (x, y):
-                inferred[OFFSETS[rr - 1] + (p >> rr)] = (p, "w.o.")
-    for m, v in inferred.items():
-        found.setdefault(m, v)
-    return found, unknown
-
-
-def consistent(found):
-    """Alleen uitslagen houden waarvan de winnaar via eerdere uitslagen echt in die partij kon staan."""
-    ok = {}
-    for m in sorted(found):
-        r = next(r for r in range(6, -1, -1) if m >= OFFSETS[r])
-        w = found[m][0]
-        if r > 0:
-            child = OFFSETS[r - 1] + 2 * (m - OFFSETS[r]) + ((w >> r) & 1)
-            if ok.get(child, (None,))[0] != w:
-                continue
-        ok[m] = found[m]
-    return ok
+sys.path.insert(0, str(ROOT))
+from wiscondart import wiki  # noqa: E402   (parser gedeeld met de app)
 
 
 def main():
     dry = "--dry-run" in sys.argv
     players = json.loads((ROOT / "data" / "draw.json").read_text(encoding="utf-8"))["players"]
-    r = requests.get(URL, headers={"User-Agent": UA}, timeout=30)
-    r.raise_for_status()
-    found, unknown = results_from(parse(r.text), players)
-    found = consistent(found)
+    text = wiki.fetch(timeout=30)
+    found, unknown = wiki.results_from(wiki.parse(text), players)
+    found = wiki.consistent(found)
     if unknown:
         print("Onbekende namen (niet in draw.json):", ", ".join(sorted(unknown)))
     print(f"{len(found)} gespeelde partijen gevonden")
