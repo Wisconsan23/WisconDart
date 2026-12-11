@@ -12,6 +12,11 @@ import streamlit as st
 from wiscondart import bracket as bk, config, db, ui
 from wiscondart import component
 
+# Streamlit Cloud laadt na een update soms alleen dit bestand opnieuw en houdt oude versies van de
+# hulpmodules in het geheugen. ui is puur (alleen functies en tekst), dus altijd vers inladen is veilig.
+import importlib  # noqa: E402
+ui = importlib.reload(ui)
+
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title=config.GAME_NAME, layout="wide",
                    page_icon=str(ROOT / "wiscondart" / "assets" / "logo_icon.svg"))
