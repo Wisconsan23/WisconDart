@@ -5,10 +5,15 @@ const RN = ["Ronde 1", "Ronde 2", "Ronde 3", "Ronde 4", "Kwartfinale", "Halve fi
 const PTS_DEFAULT = [10, 20, 40, 80, 160, 320, 640];
 const VIEWS = ["Kwart 1", "Kwart 2", "Kwart 3", "Kwart 4", "Finaleweek"];
 const SAVE_MS = 700;
-const FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent(
-  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='#16213a'/>" +
-  "<circle cx='32' cy='32' r='29.5' fill='none' stroke='#3b4a68' stroke-width='2'/><circle cx='32' cy='24' r='9' fill='#5b6b8a'/>" +
-  "<path d='M16 47c0-9 7.2-15 16-15s16 6 16 15z' fill='#5b6b8a'/></svg>");
+// Geen foto: rond plaatje met initialen ("Lihao Wen" -> "LW"), zelfde stijl als in de rest van de app.
+const initials = (n) => {
+  const w = String(n || "").replace(/-/g, " ").split(/\s+/).filter((x) => /^\p{L}/u.test(x));
+  return w.length ? (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase() : "?";
+};
+const initialsImg = (n) => "data:image/svg+xml;utf8," + encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='#0f2a1c'/>" +
+  "<text x='32' y='33' text-anchor='middle' dominant-baseline='central' font-family='Segoe UI,Helvetica,Arial,sans-serif' " +
+  "font-size='25' font-weight='800' fill='#86efac' letter-spacing='.5'>" + esc(initials(n)) + "</text></svg>");
 
 const roundOf = (m) => { for (let r = 6; r >= 0; r--) if (m >= OFF[r]) return r; };
 const parentOf = (m) => { const r = roundOf(m); return r === 6 ? null : OFF[r + 1] + ((m - OFF[r]) >> 1); };
@@ -129,7 +134,7 @@ function render(root, st, resetScroll) {
       <div class="wd-ms">${ms.map((m) => match(m, r, p, pl, jokers, res, out, d.joker_name || "Joker")).join("")}</div></div>`).join("")
     + (st.view === 4 ? champion(p, pl) : "");
   sc.scrollLeft = resetScroll ? 0 : left;
-  board.querySelectorAll("img").forEach((img) => { img.onerror = () => { img.onerror = null; img.src = FALLBACK; }; });
+  board.querySelectorAll("img").forEach((img) => { img.onerror = () => { img.onerror = null; img.src = initialsImg(img.dataset.n); }; });
   status(st);
 }
 
@@ -137,7 +142,7 @@ function champion(p, pl) {
   const c = p[126];
   const who = c != null ? pl[c] : null;
   return `<div class="wd-col wd-champ"><div class="wd-rh">Wereldkampioen</div><div class="wd-ms"><div class="wd-cbox">
-    ${who ? `<img src="${esc(who.img || FALLBACK)}" alt=""><div class="n">${esc(who.n)}</div>` : `<div class="wd-trophy">🏆</div><div class="n muted">Kies de winnaar van de finale</div>`}
+    ${who ? `<img src="${esc(who.img || initialsImg(who.n))}" data-n="${esc(who.n)}" alt=""><div class="n">${esc(who.n)}</div>` : `<div class="wd-trophy">🏆</div><div class="n muted">Kies de winnaar van de finale</div>`}
   </div></div></div>`;
 }
 
@@ -154,7 +159,7 @@ function match(m, r, p, pl, jokers, res, out, jname) {
     const seed = x.seed ? `<span class="sd">${x.seed}</span>` : "";
     const jk = jokers.has(s) ? `<span class="jk" title="${esc(jname)}">★</span>` : "";
     return `<div class="${cls}" data-pick="${s}" data-m="${m}" title="${esc(x.n)} wint deze partij">
-      <img class="av" src="${esc(x.img || FALLBACK)}" alt="" loading="lazy">${seed}<span class="nm">${esc(x.n)}</span>${jk}
+      <img class="av" src="${esc(x.img || initialsImg(x.n))}" data-n="${esc(x.n)}" alt="" loading="lazy">${seed}<span class="nm">${esc(x.n)}</span>${jk}
       <button class="in" data-info="${s}" title="Spelerinfo" aria-label="Spelerinfo ${esc(x.n)}">i</button></div>`;
   };
   return `<div class="wd-m${w != null ? " done" : ""}">${row(a, 0)}${row(b, 1)}</div>`;
