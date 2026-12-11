@@ -486,7 +486,7 @@ def show_predictions(row, res, scores):
                 cls = "ok" if w == pk else "bad"
             else:
                 cls = "bad" if pk in out else ""      # jouw speler ligt er al uit: deze partij kan niet meer goed
-            nm = f"<s>{nm}</s>" if pk in out else nm
+            nm = f"<s>{nm}</s>" if pk in out and w != pk else nm   # gewonnen partijen blijven groen, niet doorgestreept
             left = f"{ui.avatar((info.get(P[pk]['id']) or {}).get('photo'), 26, P[pk]['name'])}<span><b>{nm}</b></span>"
         if w is not None:
             mid = f"<span class='ws-muted'>{e(scores.get(m, ''))}</span>"
