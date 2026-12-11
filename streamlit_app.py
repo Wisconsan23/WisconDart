@@ -202,7 +202,7 @@ def player_dialog(slot):
     p = P[slot]
     info = bk.players_info().get(p["id"]) or {}
     seed = f"Seed {p['seed']}" if p["seed"] else ("Internationale qualifier" if p["qualifier"] else "Ongeplaatst")
-    left = ui.avatar(info.get("photo"), 150)
+    left = ui.avatar(info.get("photo"), 150, p["name"])
     has_page = bool(info.get("url"))
     rank = f"#{info['ranking']}" if info.get("ranking") else ("Niet op de ranglijst" if info.get("unranked") else None)
     if has_page:
@@ -246,7 +246,7 @@ def dark_horse_card(slot, res, out):
                  + ("uitgeschakeld" if slot in out else "nog in de race"))
     else:
         state = e(rank)
-    return (f"<div class='wd-dh{' out' if slot in out else ''}'>{ui.avatar(info.get('photo'), 64)}<div>"
+    return (f"<div class='wd-dh{' out' if slot in out else ''}'>{ui.avatar(info.get('photo'), 64, p['name'])}<div>"
             f"<div class='n'>{e(p['name'])}</div><div class='s'>{state}</div></div></div>")
 
 
@@ -422,10 +422,10 @@ def show_predictions(row, res, scores):
             else:
                 cls = ""
             nm = f"<s>{nm}</s>" if (pk in out and w is None) else nm
-            left = f"{ui.avatar((info.get(P[pk]['id']) or {}).get('photo'), 26)}<span><b>{nm}</b></span>"
+            left = f"{ui.avatar((info.get(P[pk]['id']) or {}).get('photo'), 26, P[pk]['name'])}<span><b>{nm}</b></span>"
         if w is not None:
             mid = f"<span class='ws-muted'>{e(scores.get(m, ''))}</span>"
-            right = f"<span>{e(P[w]['name'])}</span>{ui.avatar((info.get(P[w]['id']) or {}).get('photo'), 26)}"
+            right = f"<span>{e(P[w]['name'])}</span>{ui.avatar((info.get(P[w]['id']) or {}).get('photo'), 26, P[w]['name'])}"
         else:
             vs = " – ".join(e(P[s]["name"]) if s is not None else "?" for s in (a, c))
             mid, right = "<span class='ws-muted'>nog te spelen</span>", f"<span class='ws-muted'>{vs}</span>"
@@ -435,7 +435,7 @@ def show_predictions(row, res, scores):
                 unsafe_allow_html=True)
     js = bk.valid_jokers(b["jokers"])
     jl = "".join(f"<div class='wd-line {'bad' if s in out else 'ok' if row['joker_detail'].get(s) else ''}'><div class='who'>"
-                 f"{ui.avatar((info.get(P[s]['id']) or {}).get('photo'), 26)}<span><b>{'<s>' + e(P[s]['name']) + '</s>' if s in out else e(P[s]['name'])}</b></span></div>"
+                 f"{ui.avatar((info.get(P[s]['id']) or {}).get('photo'), 26, P[s]['name'])}<span><b>{'<s>' + e(P[s]['name']) + '</s>' if s in out else e(P[s]['name'])}</b></span></div>"
                  f"<span></span><div class='who r'><b style='color:{ui.AMBER}'>+{row['joker_detail'].get(s, 0)}</b></div></div>" for s in js)
     st.markdown(f"<div class='ws-card'><h4>★ {e(config.JOKER_NAME_PLURAL)} · +{row['joker']}</h4>{jl}</div>", unsafe_allow_html=True)
 
@@ -461,7 +461,7 @@ def page_results():
                 return "<span class='ws-muted'>nog niet bekend</span>"
             nm = e(P[s]["name"]) + (f" <span class='ws-muted'>({P[s]['seed']})</span>" if P[s]["seed"] else "")
             nm = f"<b>{nm}</b>" if w == s else (f"<span class='ws-muted'>{nm}</span>" if w is not None else nm)
-            av = ui.avatar((info.get(P[s]["id"]) or {}).get("photo"), 26)
+            av = ui.avatar((info.get(P[s]["id"]) or {}).get("photo"), 26, P[s]["name"])
             return f"<span>{nm}</span>{av}" if right else f"{av}<span>{nm}</span>"
         mid = e(scores.get(m, "")) if w is not None else "<span class='ws-muted'>–</span>"
         lines += (f"<div class='wd-line {'ok' if w is not None else ''}'><div class='who'>{side(a)}</div>"

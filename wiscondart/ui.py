@@ -155,11 +155,25 @@ def pill(text, bg, fg="#ffffff", size=11):
     return f"<span class='ws-pill' style='background:{bg};color:{fg};font-size:{size}px;'>{text}</span>"
 
 
-def avatar(url=None, size=32):
-    imgs = [f'<img src="{PERSON}" alt="">']
-    if url:
-        imgs.append(f'<img src="{e(url)}" alt="" loading="lazy">')
-    return f"<div class='ws-av' style='width:{size}px;height:{size}px;'>{''.join(imgs)}</div>"
+def initials(name):
+    """'Lihao Wen' -> 'LW': eerste letter van de voornaam en van het laatste woord."""
+    w = [x for x in (name or "").replace("-", " ").split() if x[:1].isalpha()]
+    return ((w[0][0] + (w[-1][0] if len(w) > 1 else "")) if w else "?").upper()
+
+
+def initials_img(name):
+    """Rond plaatje met initialen (data-URI), voor spelers zonder foto. Zelfde stijl als in het bracket."""
+    svg = (f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='#0f2a1c'/>"
+           f"<text x='32' y='33' text-anchor='middle' dominant-baseline='central' font-family='Segoe UI,Helvetica,Arial,sans-serif' "
+           f"font-size='25' font-weight='800' fill='{BLUE}' letter-spacing='.5'>{e(initials(name))}</text></svg>")
+    return "data:image/svg+xml;utf8," + quote(svg)
+
+
+def avatar(url=None, size=32, name=""):
+    """Foto als die er is (zonder poppetje erachter); anders een rondje met initialen."""
+    src = e(url) if url else initials_img(name)
+    return (f"<div class='ws-av' style='width:{size}px;height:{size}px;'>"
+            f"<img src=\"{src}\" alt=\"\" loading=\"lazy\"></div>")
 
 
 def footer():
